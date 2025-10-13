@@ -1,0 +1,755 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - eHospitality{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-page">
+<div class="container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-details">
+                    <h1 class="admin-title">Admin Dashboard</h1>
+                    <p class="admin-subtitle">Complete system overview and management</p>
+                </div>
+            </div>
+            <div class="admin-actions">
+            </div>
+        </div>
+
+        <!-- System Stats -->
+        <div class="system-stats">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>{{ total_users|default:"0" }}</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>{{ total_patients|default:"0" }}</h3>
+                            <p>Patients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>{{ total_doctors|default:"0" }}</h3>
+                            <p>Doctors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>{{ total_appointments|default:"0" }}</h3>
+                            <p>Appointments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Cards -->
+        <div class="management-cards">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="card-title-section">
+                                <h3>User Management</h3>
+                                <p>Manage system users and permissions</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Active Users</span>
+                                    <span class="stat-value">{{ active_users|default:"0" }}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Staff Members</span>
+                                    <span class="stat-value">{{ staff_users|default:"0" }}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                            <a href="{% url 'user_management' %}" class="btn btn-primary-modern">
+                                <i class="fas fa-users me-2"></i>
+                                Manage Users
+                            </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="card-title-section">
+                                <h3>Facility Management</h3>
+                                <p>Manage hospital facilities and departments</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Departments</span>
+                                    <span class="stat-value">{{ departments|length|default:"0" }}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Rooms</span>
+                                    <span class="stat-value">{{ total_rooms|default:"0" }}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <a href="{% url 'facility_list' %}" class="btn btn-secondary-modern">
+                                    <i class="fas fa-building me-2"></i>
+                                    Manage Facilities
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="card-title-section">
+                                <h3>Appointment Management</h3>
+                                <p>Oversee all appointments and schedules</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Today's Appointments</span>
+                                    <span class="stat-value">{{ today_appointments|default:"0" }}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Pending</span>
+                                    <span class="stat-value">{{ pending_appointments|default:"0" }}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <a href="{% url 'appointment_list' %}" class="btn btn-success-modern">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    View Appointments
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Overview -->
+        <div class="system-overview">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>System Overview</h3>
+                             
+                        </div>
+                        <div class="card-body">
+                            <div class="system-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-server"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <h6>Server Status</h6>
+                                        <div class="status-indicator">
+                                            <span class="status-dot online"></span>
+                                            <span class="status-text">Online</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <h6>Database</h6>
+                                        <div class="status-indicator">
+                                            <span class="status-dot online"></span>
+                                            <span class="status-text">Connected</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <h6>Security</h6>
+                                        <div class="status-indicator">
+                                            <span class="status-dot online"></span>
+                                            <span class="status-text">Secure</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <h6>Performance</h6>
+                                        <div class="status-indicator">
+                                            <span class="status-dot online"></span>
+                                            <span class="status-text">Optimal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="quick-actions-card">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                            <p>Frequently used admin functions</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions-list">
+                                <a href="{% url 'user_management' %}" class="quick-action-item">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Add User</span>
+                                </a>
+                                <a href="{% url 'appointment_list' %}" class="quick-action-item">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>View Appointments</span>
+                                </a>
+                                <a href="{% url 'facility_list' %}" class="quick-action-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>Manage Facilities</span>
+                                </a>
+                            </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Admin Dashboard Styles */
+.admin-dashboard-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.admin-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+}
+
+.admin-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2rem;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+}
+
+.admin-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.admin-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* System Stats */
+.system-stats {
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.stat-content p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* Management Cards */
+.management-cards {
+    margin-bottom: 3rem;
+}
+
+.management-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.management-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.card-title-section h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.card-title-section p {
+    margin-bottom: 0;
+    opacity: 1;
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-stats {
+    margin-bottom: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #f8f9fa;
+    background: #f8f9fa;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.stat-value {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+}
+
+/* Button Styles */
+.btn-primary-modern {
+    background: linear-gradient(135deg, #6b7280, #9ca3af);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+    color: white;
+}
+
+.btn-secondary-modern {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.3);
+    color: white;
+}
+
+.btn-success-modern {
+    background: linear-gradient(135deg, #434944, #4f5352);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-success-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+    color: white;
+}
+
+/* System Overview */
+.system-overview {
+    margin-bottom: 3rem;
+}
+
+.overview-card, .quick-actions-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    height: 100%;
+}
+
+.overview-card .card-header, .quick-actions-card .card-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.overview-card .card-header h3, .quick-actions-card .card-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.overview-card .card-header p, .quick-actions-card .card-header p {
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+.system-metrics {
+    padding: 2rem;
+}
+
+.metric-item {
+  display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.metric-item:last-child {
+    border-bottom: none;
+}
+
+.metric-icon {
+    width: 50px;
+    height: 50px;
+  background: #f8f9fa;
+  border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.metric-content h6 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: #28a745;
+}
+
+.status-text {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Quick Actions */
+.quick-actions-list {
+    padding: 2rem;
+}
+
+.quick-action-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.quick-action-item:hover {
+    background: #f8f9fa;
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.quick-action-item i {
+    width: 20px;
+    margin-right: 1rem;
+    color: var(--primary-color);
+}
+
+/* Recent Activity */
+.recent-activity {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.section-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.activity-timeline {
+    position: relative;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.timeline-icon {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    z-index: 1;
+    position: relative;
+}
+
+.timeline-content h6 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-time {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .admin-info {
+        flex-direction: column;
+        margin-bottom: 1rem;
+    }
+    
+    .admin-avatar {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .card-header {
+        flex-direction: column;
+  text-align: center;
+    }
+    
+    .card-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+</style>
+{% endblock %}

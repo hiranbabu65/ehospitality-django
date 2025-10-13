@@ -1,0 +1,516 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Billing & Payments - eHospitality{% endblock %}
+
+{% block content %}
+<div class="billing-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">Billing & Payments</h1>
+                    <p class="page-subtitle">Manage your hospital bills and payments</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{% url 'add_bill' %}" class="btn btn-grey-modern">
+                        <i class="fas fa-plus me-2"></i>
+                        Add Bill
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ total_bills|default:"0" }}</h3>
+                            <p>Total Bills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ paid_bills|default:"0" }}</h3>
+                            <p>Paid Bills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ pending_bills|default:"0" }}</h3>
+                            <p>Pending Bills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>${{ total_amount|default:"0.00" }}</h3>
+                            <p>Total Amount</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bills List -->
+        <div class="bills-section">
+            <div class="section-header">
+                <h3>Your Bills</h3>
+                <p>View and manage your hospital bills</p>
+            </div>
+
+            <div class="bills-list">
+                {% if bills %}
+  {% for bill in bills %}
+                    <div class="bill-card" data-status="{% if bill.is_paid %}paid{% else %}pending{% endif %}">
+                        <div class="bill-header">
+                            <div class="bill-info">
+                                <h5 class="bill-title">Bill #{{ bill.id }}</h5>
+                                <p class="bill-date">{{ bill.date|date:"F d, Y" }}</p>
+                            </div>
+                            <div class="bill-status">
+                                {% if bill.is_paid %}
+                                    <span class="status-badge paid">Paid</span>
+                                {% else %}
+                                    <span class="status-badge pending">Pending</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="bill-details">
+                            <div class="bill-amount">
+                                <span class="amount-label">Amount:</span>
+                                <span class="amount-value">${{ bill.amount }}</span>
+                            </div>
+                            {% if bill.insurance_info %}
+                            <div class="bill-insurance">
+                                <span class="insurance-label">Insurance:</span>
+                                <span class="insurance-value">{{ bill.insurance_info }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="bill-actions">
+                            <button class="btn btn-outline-primary">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                            {% if not bill.is_paid %}
+                            <button class="btn btn-success" onclick="payBill('{{ bill.id }}')">
+                                <i class="fas fa-credit-card me-2"></i>
+                                Pay Now
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+  {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <h4>No Bills Found</h4>
+                        <p>Your bills will appear here once they are generated by the hospital.</p>
+                        <a href="{% url 'add_bill' %}" class="btn btn-grey-modern">
+                            <i class="fas fa-plus me-2"></i>
+                            Add First Bill
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Billing Page Styles */
+.billing-page {
+    background: #6b7280;
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.page-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.btn-primary-modern {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    color: white;
+}
+
+.btn-grey-modern {
+    background: linear-gradient(135deg, #6b7280, #9ca3af);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-grey-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+    color: white;
+}
+
+/* Summary Cards */
+.summary-cards {
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.card-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.card-content p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* Bills Section */
+.bills-section {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.section-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* Bill Cards */
+.bill-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.bill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.bill-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.bill-date {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.paid {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.bill-details {
+    margin-bottom: 1rem;
+}
+
+.bill-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.amount-label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.amount-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.bill-insurance {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.insurance-label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.insurance-value {
+    color: var(--text-light);
+}
+
+.bill-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-light);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.empty-state h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .summary-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .card-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .bill-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .bill-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function payBill(billId) {
+    if (confirm('Are you sure you want to pay this bill?')) {
+        fetch('/patient/update-payment/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                'bill_id': billId
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while processing the payment.');
+        });
+    }
+}
+</script>
+{% endblock %}

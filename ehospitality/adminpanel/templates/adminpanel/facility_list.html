@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2> Hospital Facilities</h2>
+    <a href="{% url 'manage_facility' %}" class="btn btn-primary">Add Facility</a>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Availability</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for facility in facilities %}
+            <tr>
+                <td>{{ facility.name }}</td>
+                <td>{{ facility.type }}</td>
+                <td>{{ facility.is_available|yesno:"Available,Not Available" }}</td>
+                <td>
+                    <a href="{% url 'manage_facility' id=facility.id %}" class="btn btn-sm btn-warning">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No facilities found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

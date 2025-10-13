@@ -1,0 +1,657 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - eHospitality{% endblock %}
+
+{% block content %}
+
+<section class="hero-section-modern">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content-modern">
+                    <h1 class="hero-title-modern">
+                        Stay Safe, Stay Healthy
+                    </h1>
+                    <p class="hero-subtitle-modern">
+                        Experience world-class healthcare services with our comprehensive hospital management system. Our state-of-the-art facilities and expert medical professionals are dedicated to providing exceptional patient care and advanced medical treatments for all your healthcare needs.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="{% url 'contact' %}" class="btn btn-primary-modern">
+                            Contact Us <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-illustration">
+                    <div class="doctor-illustration">
+                        <div class="floating-icons">
+                            <div class="floating-icon" style="top: 10%; left: 10%;">
+                                <i class="fas fa-syringe"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 20%; right: 15%;">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 40%; left: 5%;">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 50%; right: 10%;">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 70%; left: 15%;">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 80%; right: 20%;">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="floating-icon" style="top: 60%; right: 5%;">
+                                <i class="fas fa-band-aid"></i>
+                            </div>
+                        </div>
+                        <div class="doctor-figure">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Doctor" class="doctor-image">
+                        </div>
+                        <div class="background-shape"></div>
+                        <div class="plant-decoration">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="services" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We provide comprehensive healthcare services for all your needs</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h5>Emergency Care</h5>
+                    <p>24/7 emergency services with rapid response and critical care facilities.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h5>General Medicine</h5>
+                    <p>Comprehensive primary care services for all age groups and conditions.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h5>Pediatrics</h5>
+                    <p>Specialized care for children with child-friendly facilities and expert pediatricians.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5>Neurology</h5>
+                    <p>Advanced neurological care with state-of-the-art diagnostic equipment.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h5>Cardiology</h5>
+                    <p>Comprehensive heart care with advanced cardiac procedures and treatments.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card-modern">
+                    <div class="service-icon">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h5>Radiology</h5>
+                    <p>Advanced imaging services with modern radiology equipment and expert technicians.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="doctors" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our Doctors</h2>
+            <p class="section-subtitle">Meet our expert medical professionals</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="doctor-card-modern">
+                    <div class="doctor-image-container">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="{{ doctor.name }}" class="doctor-card-image">
+                    </div>
+                    <div class="doctor-info">
+                        <h5>{{ doctor.name }}</h5>
+                        <p class="specialization">{{ doctor.specialization }}</p>
+                        <div class="doctor-stats">
+                            <span class="stat">
+                                <i class="fas fa-star"></i> 4.9
+                            </span>
+                            <span class="stat">
+                                <i class="fas fa-users"></i> 500+ Patients
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No doctors available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="statistics-section">
+    <div class="container">
+        <div class="stats-banner">
+            <div class="row g-0">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="{{ total_patients|default:'0' }}">0</div>
+                        <div class="stat-label">Patients Served</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="{{ total_doctors|default:'0' }}">0</div>
+                        <div class="stat-label">Expert Doctors</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="{{ total_appointments|default:'0' }}">0</div>
+                        <div class="stat-label">Appointments</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="{{ departments|length|default:'0' }}">0</div>
+                        <div class="stat-label">Departments</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+
+:root {
+    --primary-color: #20c997;
+    --secondary-color: #17a2b8;
+    --accent-color: #6f42c1;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+    --bg-light: #f8f9fa;
+}
+
+
+.hero-section-modern {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 120px 0 80px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-title-modern {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle-modern {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.btn-primary-modern {
+    background: var(--primary-color);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-modern:hover {
+    background: #1ea085;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    color: white;
+}
+
+
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.brand-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+
+.navbar-light .navbar-nav .nav-link {
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+    color: var(--primary-color);
+}
+
+.hero-illustration {
+    position: relative;
+    height: 500px;
+}
+
+.doctor-illustration {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.doctor-figure {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.doctor-image {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.background-shape {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+    border-radius: 50% 20% 50% 20%;
+    z-index: 1;
+}
+
+.floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 5px 15px rgba(32, 201, 151, 0.3);
+}
+
+.floating-icon:nth-child(2n) {
+    animation-delay: 1s;
+}
+
+.floating-icon:nth-child(3n) {
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.plant-decoration {
+    position: absolute;
+    bottom: 10%;
+    left: 5%;
+    font-size: 2rem;
+    color: var(--primary-color);
+    z-index: 4;
+}
+
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+
+.service-card-modern {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.service-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.service-card-modern h5 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.service-card-modern p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.doctor-card-modern {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.doctor-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.doctor-image-container {
+    height: 250px;
+    overflow: hidden;
+}
+
+.doctor-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-info {
+    padding: 1.5rem;
+}
+
+.doctor-info h5 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.specialization {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.doctor-stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+
+.statistics-section {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.statistics-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+    opacity: 0.3;
+}
+
+.stats-banner {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.stat-card:hover::before {
+    left: 100%;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover .stat-number {
+    transform: scale(1.1);
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+
+@media (max-width: 768px) {
+    .statistics-section {
+        padding: 3rem 0;
+    }
+    
+    .stat-card {
+        padding: 1.5rem 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+    }
+    
+    .stat-label {
+        font-size: 1rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .hero-title-modern {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle-modern {
+        font-size: 1rem;
+    }
+    
+    .doctor-image {
+        width: 150px;
+        height: 200px;
+    }
+    
+    .floating-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    function animateCounter(element, target) {
+        const start = 0;
+        const duration = 2000; 
+        const increment = target / (duration / 16); 
+        let current = start;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current);
+        }, 16);
+    }
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumber = entry.target.querySelector('.stat-number');
+                const target = parseInt(statNumber.getAttribute('data-count'));
+                animateCounter(statNumber, target);
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    
+    document.querySelectorAll('.stat-card').forEach(card => {
+        observer.observe(card);
+    });
+    
+    document.querySelectorAll('.stat-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+});
+</script>
+{% endblock %}

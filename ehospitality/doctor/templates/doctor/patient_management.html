@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Patient Management</h2>
+<ul>
+  {% for p in patients %}
+    <li>
+      {% if p.user and p.user.username %}
+        {{ p.user.username }}
+      {% else %}
+        Unknown User
+      {% endif %}
+      | Age: {{ p.age|default:'N/A' }} | Gender: {{ p.gender|default:'N/A' }} | Phone: {{ p.phone|default:'N/A' }}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

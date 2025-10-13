@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Prescriptions</h2>
+<ul>
+  {% for p in prescriptions %}
+    <li>
+      Patient: {{ p.patient.user.username|default:"N/A" }} | Medicines: {{ p.medicines|default:"N/A" }} |
+      Instructions: {{ p.instructions|default:"N/A" }} | Sent: {{ p.send_to_pharmacy|default:"N/A" }}
+    </li>
+  {% endfor %}
+</ul>
+<a href="{% url 'prescribe' %}">Add New Prescription</a>
+{% endblock %}

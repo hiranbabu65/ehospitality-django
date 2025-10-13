@@ -1,0 +1,388 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment - eHospitality{% endblock %}
+
+{% block content %}
+<div class="appointment-payment-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header -->
+                <div class="payment-header">
+                    <h1 class="payment-title">Book Your Appointment</h1>
+                    <p class="payment-subtitle">Complete your appointment booking with secure payment</p>
+                </div>
+
+                <!-- Appointment Form -->
+                <div class="payment-card">
+                    <div class="card-header">
+                        <h3>Appointment Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="appointmentForm" method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="{{ form.doctor_name.id_for_label }}">Doctor Name</label>
+                                        {{ form.doctor_name }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="{{ form.appointment_date.id_for_label }}">Appointment Date & Time</label>
+                                        {{ form.appointment_date }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.description.id_for_label }}">Description</label>
+                                {{ form.description }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="payment-card">
+                    <div class="card-header">
+                        <h3>Payment Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="payment-summary">
+                            <div class="summary-item">
+                                <span>Service Type:</span>
+                                <span id="selected-service">Select a service type</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Appointment Fee:</span>
+                                <span class="amount" id="fee-amount">₹{{ appointment_fee }}</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total:</span>
+                                <span class="amount" id="total-amount">₹{{ appointment_fee }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Stripe Payment Form -->
+                        <div class="stripe-payment">
+                            <div id="payment-element">
+                                <!-- Stripe Elements will create form elements here -->
+                            </div>
+                            <div id="payment-message" class="hidden"></div>
+                            <button id="submit" class="btn-payment">
+                                <span id="button-text">Pay ₹{{ appointment_fee }}</span>
+                                <span id="spinner" class="spinner hidden"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Payment Page Styles */
+.appointment-payment-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f2f7fa 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.payment-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #6c757d, #495057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.payment-subtitle {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.payment-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 1.5rem 2rem;
+    margin: 0;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #6c757d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.1);
+}
+
+.payment-summary {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #212529;
+    border-top: 2px solid #dee2e6;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.amount {
+    font-weight: 600;
+    color: #212529;
+}
+
+.stripe-payment {
+    margin-top: 2rem;
+}
+
+#payment-element {
+    margin-bottom: 1.5rem;
+}
+
+.btn-payment {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-payment:hover {
+    background: linear-gradient(135deg, #495057, #6c757d);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+}
+
+.btn-payment:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+#payment-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+#payment-message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+#payment-message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .appointment-payment-page {
+        padding: 100px 0 60px;
+    }
+    
+    .payment-title {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+// Initialize Stripe
+const stripe = Stripe('{{ stripe_publishable_key }}');
+
+// Handle service type and doctor name changes for dynamic fee calculation
+document.getElementById('id_service_type').addEventListener('change', updateFeeAmount);
+document.getElementById('id_doctor_name').addEventListener('input', updateFeeAmount);
+
+async function updateFeeAmount() {
+    const serviceType = document.getElementById('id_service_type').value;
+    const doctorName = document.getElementById('id_doctor_name').value;
+    
+    if (serviceType && doctorName) {
+        try {
+            const response = await fetch(`/payments/get-fee-amount/?service_type=${serviceType}&doctor_name=${encodeURIComponent(doctorName)}`);
+            const data = await response.json();
+            
+            if (data.amount) {
+                document.getElementById('fee-amount').textContent = `₹${data.amount}`;
+                document.getElementById('total-amount').textContent = `₹${data.amount}`;
+                document.getElementById('selected-service').textContent = serviceType.replace('_', ' ').toUpperCase();
+                
+                // Update button text
+                document.getElementById('button-text').textContent = `Pay ₹${data.amount}`;
+            }
+        } catch (error) {
+            console.error('Error fetching fee amount:', error);
+        }
+    }
+}
+
+// Handle form submission
+document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    try {
+        // Create payment intent
+        const response = await fetch('/payments/create-payment-intent/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const { client_secret, payment_intent_id, amount } = await response.json();
+        
+        if (client_secret) {
+            // Create payment element
+            const elements = stripe.elements({
+                clientSecret: client_secret
+            });
+            
+            const paymentElement = elements.create('payment');
+            paymentElement.mount('#payment-element');
+            
+            // Update button text with actual amount
+            if (amount) {
+                document.getElementById('button-text').textContent = `Pay ₹${amount}`;
+            }
+            
+            // Handle payment submission
+            document.getElementById('submit').addEventListener('click', async () => {
+                const { error } = await stripe.confirmPayment({
+                    elements,
+                    confirmParams: {
+                        return_url: window.location.origin + '/payments/payment-success/?payment_intent=' + payment_intent_id
+                    }
+                });
+                
+                if (error) {
+                    const messageContainer = document.getElementById('payment-message');
+                    messageContainer.textContent = error.message;
+                    messageContainer.classList.remove('hidden', 'success');
+                    messageContainer.classList.add('error');
+                }
+            });
+        } else {
+            throw new Error('Failed to create payment intent');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        const messageContainer = document.getElementById('payment-message');
+        messageContainer.textContent = 'An error occurred. Please try again.';
+        messageContainer.classList.remove('hidden', 'success');
+        messageContainer.classList.add('error');
+    }
+});
+</script>
+{% endblock %}

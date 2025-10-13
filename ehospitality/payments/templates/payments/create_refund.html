@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Request Refund - eHospitality{% endblock %}
+
+{% block content %}
+<div class="refund-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <!-- Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Request Refund</h1>
+                    <p class="page-subtitle">Submit a refund request for your payment</p>
+                </div>
+
+                <!-- Refund Form Card -->
+                <div class="refund-card">
+                    <div class="card-header">
+                        <h3>Refund Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Payment Summary -->
+                        <div class="payment-summary">
+                            <h5>Original Payment</h5>
+                            <div class="summary-item">
+                                <span>Amount:</span>
+                                <span class="amount">₹{{ payment.amount }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Date:</span>
+                                <span>{{ payment.created_at|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Appointment:</span>
+                                <span>{{ payment.appointment.doctor_name }} - {{ payment.appointment.appointment_date|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Refund Form -->
+                        <form method="post" class="refund-form">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="{{ form.amount.id_for_label }}">Refund Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    {{ form.amount }}
+                                </div>
+                                <small class="form-text text-muted">Maximum refund amount: ₹{{ payment.amount }}</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.reason.id_for_label }}">Reason for Refund</label>
+                                {{ form.reason }}
+                                <small class="form-text text-muted">Please provide a reason for the refund request (optional)</small>
+                            </div>
+
+                            <div class="form-actions">
+                                <a href="{% url 'payment_detail' payment.id %}" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="fas fa-undo me-2"></i>Submit Refund Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Refund Policy -->
+                <div class="refund-policy">
+                    <h5>Refund Policy</h5>
+                    <ul>
+                        <li>Refunds are processed within 5-7 business days</li>
+                        <li>Refund amount cannot exceed the original payment amount</li>
+                        <li>Refunds are processed to the original payment method</li>
+                        <li>For cancellations, please contact us at least 24 hours before the appointment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Refund Page Styles */
+.refund-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f2f7fa 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #6c757d, #495057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.refund-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 1.5rem 2rem;
+    margin: 0;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.payment-summary {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.payment-summary h5 {
+    color: #212529;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    color: #6c757d;
+}
+
+.amount {
+    font-weight: 600;
+    color: #212529;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #6c757d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.1);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+}
+
+.input-group-text {
+    background: #e9ecef;
+    border: 2px solid #e9ecef;
+    border-right: none;
+    padding: 0.75rem 1rem;
+    border-radius: 10px 0 0 10px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.input-group .form-control {
+    border-radius: 0 10px 10px 0;
+    border-left: none;
+}
+
+.form-text {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #495057, #6c757d);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #ffb300);
+    color: white;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #ffb300, #ffc107);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+    color: white;
+}
+
+.refund-policy {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.refund-policy h5 {
+    color: #212529;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.refund-policy ul {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: #6c757d;
+}
+
+.refund-policy li {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .refund-page {
+        padding: 100px 0 60px;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

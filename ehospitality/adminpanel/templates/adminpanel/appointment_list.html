@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointment Management - eHospitality{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Appointment Management</h2>
+        <div>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="{% url 'manage_appointment' %}" class="btn btn-primary">Add Appointment</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">All Appointments</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>
+                    {% if appointment.patient and appointment.patient.user %}
+                        {{ appointment.patient.user.username }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>
+                    {% if appointment.doctor and appointment.doctor.user %}
+                        {{ appointment.doctor.user.username }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ appointment.date }}</td>
+                <td>
+                    <span class="badge {% if appointment.status == 'Scheduled' %}bg-primary{% elif appointment.status == 'Completed' %}bg-success{% elif appointment.status == 'Cancelled' %}bg-danger{% else %}bg-secondary{% endif %}">
+                        {{ appointment.status }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{% url 'manage_appointment' %}?id={{ appointment.id }}" class="btn btn-sm btn-warning">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No appointments found.</td></tr>
+            {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

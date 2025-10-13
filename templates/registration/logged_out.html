@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Logged Out - eHospitality{% endblock %}
+
+{% block content %}
+<div class="logout-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="logout-card">
+                    <div class="logout-header">
+                        <div class="logout-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2 class="logout-title">Successfully Logged Out</h2>
+                        <p class="logout-subtitle">You have been logged out of your account</p>
+                    </div>
+                    
+                    <div class="logout-actions">
+                        <a href="{% url 'login' %}" class="btn btn-primary btn-login-again">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login Again
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-home">
+                            <i class="fas fa-home me-2"></i>Go to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.logout-page {
+    background: #6b7280;
+    min-height: 100vh;
+    padding: 120px 0 80px;
+    display: flex;
+    align-items: center;
+}
+
+.logout-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+}
+
+.logout-header {
+    margin-bottom: 2rem;
+}
+
+.logout-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.logout-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 0.5rem;
+}
+
+.logout-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.logout-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.btn-login-again {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+    border: none;
+    padding: 12px 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-login-again:hover {
+    background: linear-gradient(135deg, #17a2b8, #20c997);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(32, 201, 151, 0.3);
+    color: white;
+}
+
+.btn-home {
+    border: 2px solid #6c757d;
+    color: #6c757d;
+    padding: 12px 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-home:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logout-page {
+        padding: 100px 0 60px;
+    }
+    
+    .logout-card {
+        padding: 1.5rem;
+    }
+    
+    .logout-title {
+        font-size: 1.5rem;
+    }
+}
+</style>
+{% endblock %}

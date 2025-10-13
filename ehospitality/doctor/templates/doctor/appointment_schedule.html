@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Appointment Schedule</h2>
+<ul>
+  {% for a in appointments %}
+    <li>{{ a.appointment_date }} | Patient: {% if a.patient and a.patient.user %}{{ a.patient.user.username }}{% else %}N/A{% endif %} | Status: {{ a.status }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

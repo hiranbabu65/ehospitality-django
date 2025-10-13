@@ -1,0 +1,1172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Patient Registration - eHospitality{% endblock %}
+
+{% block content %}
+<div class="registration-page">
+    <div class="container">
+        <!-- Registration Header -->
+        <div class="registration-header">
+            <div class="header-content">
+                <div class="title-container">
+                    <h1 class="registration-title">Patient Registration</h1>
+                </div>
+                <p class="registration-subtitle">Join our healthcare community and get access to world-class medical services</p>
+            </div>
+            <div class="header-illustration">
+                <div class="illustration-container">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="registration-form-section">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="registration-card">
+                        <div class="card-header">
+                            <div class="header-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="header-text">
+                                <h3>Create Your Account</h3>
+                                <p>Fill in your details to get started</p>
+                            </div>
+                        </div>
+                        
+                            <div class="card-body">
+                                {% if errors %}
+                                    <div class="alert alert-danger" role="alert">
+                                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Registration Errors:</h6>
+                                        <ul class="mb-0">
+                                            {% for error in errors %}
+                                                <li>{{ error }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                                
+                                <form method="post" class="registration-form" id="registrationForm">
+  {% csrf_token %}
+                                
+                                <!-- Personal Information Section -->
+                                <div class="form-section">
+                                    <div class="section-header">
+                                        <h5><i class="fas fa-user me-2"></i>Personal Information</h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_username" class="form-label">
+                                                    <i class="fas fa-user me-2"></i>Username
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           id="id_username" 
+                                                           name="username" 
+                                                           required 
+                                                           placeholder="Enter your username"
+                                                           value="{{ form_data.username|default:'' }}">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-check-circle"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">Choose a unique username for your account</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_email" class="form-label">
+                                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="email" 
+                                                           class="form-control" 
+                                                           id="id_email" 
+                                                           name="email" 
+                                                           required 
+                                                           placeholder="Enter your email"
+                                                           value="{{ form_data.email|default:'' }}">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-envelope"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">We'll use this to send you important updates</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_first_name" class="form-label">
+                                                    <i class="fas fa-user me-2"></i>First Name
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           id="id_first_name" 
+                                                           name="first_name" 
+                                                           required 
+                                                           placeholder="Enter your first name"
+                                                           value="{{ form_data.first_name|default:'' }}">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-check-circle"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_last_name" class="form-label">
+                                                    <i class="fas fa-user me-2"></i>Last Name
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           id="id_last_name" 
+                                                           name="last_name" 
+                                                           required 
+                                                           placeholder="Enter your last name"
+                                                           value="{{ form_data.last_name|default:'' }}">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-check-circle"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_password1" class="form-label">
+                                                    <i class="fas fa-lock me-2"></i>Password
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="password" 
+                                                           class="form-control" 
+                                                           id="id_password1" 
+                                                           name="password" 
+                                                           required 
+                                                           placeholder="Create a strong password">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-eye" onclick="togglePassword('id_password1')"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="password-strength">
+                                                    <div class="strength-bar">
+                                                        <div class="strength-fill" id="strengthFill"></div>
+                                                    </div>
+                                                    <span class="strength-text" id="strengthText">Password strength</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_password2" class="form-label">
+                                                    <i class="fas fa-lock me-2"></i>Confirm Password
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="password" 
+                                                           class="form-control" 
+                                                           id="id_password2" 
+                                                           name="confirm_password" 
+                                                           required 
+                                                           placeholder="Confirm your password">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-eye" onclick="togglePassword('id_password2')"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">Re-enter your password to confirm</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Medical Information Section -->
+                                <div class="form-section">
+                                    <div class="section-header">
+                                        <h5><i class="fas fa-heartbeat me-2"></i>Medical Information</h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_age" class="form-label">
+                                                    <i class="fas fa-calendar-alt me-2"></i>Age
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="number" 
+                                                           class="form-control" 
+                                                           id="id_age" 
+                                                           name="age" 
+                                                           required 
+                                                           min="1" 
+                                                           max="120" 
+                                                           placeholder="Enter your age">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-birthday-cake"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">Your age helps us provide age-appropriate care</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_gender" class="form-label">
+                                                    <i class="fas fa-venus-mars me-2"></i>Gender
+                                                </label>
+                                                <div class="select-group">
+                                                    <select class="form-control" id="id_gender" name="gender" required>
+                                                        <option value="">Select Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Other">Other</option>
+                                                        <option value="Prefer not to say">Prefer not to say</option>
+                                                    </select>
+                                                    <div class="select-icon">
+                                                        <i class="fas fa-chevron-down"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">This helps us provide personalized care</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_phone" class="form-label">
+                                                    <i class="fas fa-phone me-2"></i>Phone Number
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="tel" 
+                                                           class="form-control" 
+                                                           id="id_phone" 
+                                                           name="phone" 
+                                                           required 
+                                                           minlength="10"
+                                                           maxlength="10"
+                                                           pattern="[0-9]{10}"
+                                                           placeholder="Enter 10-digit phone number">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-phone"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">We'll use this for appointment reminders</div>
+                                                <div class="phone-error" style="color: red; font-size: 0.875rem; margin-top: 0.25rem; display: none;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_emergency_contact" class="form-label">
+                                                    <i class="fas fa-user-friends me-2"></i>Emergency Contact
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           id="id_emergency_contact" 
+                                                           name="emergency_contact" 
+                                                           placeholder="Emergency contact name">
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-user-friends"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="form-help">Name of someone we can contact in case of emergency</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="id_address" class="form-label">
+                                                    <i class="fas fa-map-marker-alt me-2"></i>Address
+                                                </label>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" 
+                                                              id="id_address" 
+                                                              name="address" 
+                                                              rows="3" 
+                                                              placeholder="Enter your complete address">{{ form_data.address|default:'' }}</textarea>
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-map-marker-alt"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="id_medical_conditions" class="form-label">
+                                                    <i class="fas fa-stethoscope me-2"></i>Medical Conditions
+                                                </label>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" 
+                                                              id="id_medical_conditions" 
+                                                              name="medical_conditions" 
+                                                              rows="3" 
+                                                              placeholder="List any current medical conditions (optional)">{{ form_data.medical_conditions|default:'' }}</textarea>
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-stethoscope"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_allergies" class="form-label">
+                                                    <i class="fas fa-exclamation-triangle me-2"></i>Allergies
+                                                </label>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" 
+                                                              id="id_allergies" 
+                                                              name="allergies" 
+                                                              rows="2" 
+                                                              placeholder="List any known allergies (optional)">{{ form_data.allergies|default:'' }}</textarea>
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-exclamation-triangle"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_current_medications" class="form-label">
+                                                    <i class="fas fa-pills me-2"></i>Current Medications
+                                                </label>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" 
+                                                              id="id_current_medications" 
+                                                              name="current_medications" 
+                                                              rows="2" 
+                                                              placeholder="List current medications (optional)">{{ form_data.current_medications|default:'' }}</textarea>
+                                                    <div class="input-icon">
+                                                        <i class="fas fa-pills"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Terms and Conditions -->
+                                <div class="form-section">
+                                    <div class="terms-section">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="terms" name="terms_accepted" required>
+                                            <label class="form-check-label" for="terms">
+                                                I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                            <label class="form-check-label" for="newsletter">
+                                                I would like to receive health tips and updates via email
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-back-modern" onclick="history.back()">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Back
+                                    </button>
+                                    <button type="submit" class="btn btn-primary-modern">
+                                        <i class="fas fa-user-plus me-2"></i>
+                                        Register Patient
+                                    </button>
+                                </div>
+</form>
+                        
+                        <!-- Login Link -->
+                        <div class="login-link-section">
+                            <div class="divider">
+                                <span>Already have an account?</span>
+                            </div>
+                            <a href="{% url 'patient_login' %}" class="btn btn-outline-secondary btn-login-link">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Your Account
+                            </a>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits-section">
+            <div class="section-header">
+                <h3>Why Register with eHospitality?</h3>
+                <p>Join thousands of patients who trust us with their healthcare</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h6>Easy Appointments</h6>
+                    <p>Book appointments online 24/7 with our expert doctors</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h6>Digital Records</h6>
+                    <p>Access your medical history and prescriptions anytime</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h6>Secure & Private</h6>
+                    <p>Your health data is protected with enterprise-grade security</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h6>Mobile Access</h6>
+                    <p>Manage your healthcare on-the-go with our mobile platform</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+
+.registration-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.registration-header {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title-container {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b7280, #9ca3af);
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+}
+
+.registration-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.registration-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+    max-width: 500px;
+}
+
+.illustration-container {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #6c757d, #495057);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+    box-shadow: 0 15px 35px rgba(108, 117, 125, 0.3);
+}
+
+/* Registration Form */
+.registration-form-section {
+    margin-bottom: 3rem;
+}
+
+.registration-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.header-text h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.header-text p {
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+.card-body {
+    padding: 2.5rem;
+}
+
+.registration-form {
+    max-width: 100%;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.section-header {
+    margin-bottom: 1.5rem;
+}
+
+.section-header h5 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.input-group {
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.1);
+}
+
+.input-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.input-icon:hover {
+    color: var(--primary-color);
+}
+
+.select-group {
+    position: relative;
+}
+
+.select-group select {
+    appearance: none;
+    background-image: none;
+}
+
+.select-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.form-help {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+
+/* Password Strength */
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.strength-fill.weak {
+    background: #dc3545;
+    width: 25%;
+}
+
+.strength-fill.fair {
+    background: #ffc107;
+    width: 50%;
+}
+
+.strength-fill.good {
+    background: #17a2b8;
+    width: 75%;
+}
+
+.strength-fill.strong {
+    background: #28a745;
+    width: 100%;
+}
+
+.strength-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Terms Section */
+.terms-section {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.form-check {
+    margin-bottom: 1rem;
+}
+
+.form-check:last-child {
+    margin-bottom: 0;
+}
+
+.form-check-input {
+    margin-top: 0.25rem;
+}
+
+.form-check-label {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e9ecef;
+    align-items: center;
+}
+
+.form-actions .btn-back-modern {
+    order: 1;
+    flex: 0 0 auto;
+    min-width: 140px;
+}
+
+.form-actions .btn-primary-modern {
+    order: 2;
+    flex: 1;
+    max-width: 200px;
+}
+
+/* Button Styles */
+.btn-primary-modern {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(107, 114, 128, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-primary-modern:hover::before {
+    left: 100%;
+}
+
+.btn-primary-modern:hover {
+    background: linear-gradient(135deg, #4b5563, #374151);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(107, 114, 128, 0.4);
+    color: white;
+}
+
+/* Login Link Section */
+.login-link-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.divider {
+    text-align: center;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e9ecef;
+}
+
+.divider span {
+    background: white;
+    padding: 0 1rem;
+    color: #6c757d;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-login-link {
+    width: 100%;
+    padding: 12px 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 2px solid #6c757d;
+    color: #6c757d;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-login-link:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+}
+
+.btn-secondary-modern {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-secondary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.3);
+    color: white;
+}
+
+.btn-back-modern {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(107, 114, 128, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-back-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-back-modern:hover::before {
+    left: 100%;
+}
+
+.btn-back-modern:hover {
+    background: linear-gradient(135deg, #4b5563, #374151);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(107, 114, 128, 0.4);
+    color: white;
+}
+
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.benefits-section .section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.benefits-section .section-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.benefits-section .section-header p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.benefit-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.benefit-card:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.benefit-card h6 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.benefit-card p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .registration-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .illustration-container {
+        margin-top: 1rem;
+    }
+    
+    .registration-title {
+        font-size: 2.2rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+        order: unset;
+        flex: unset;
+        min-width: unset;
+        max-width: unset;
+    }
+    
+    .form-actions .btn-back-modern {
+        order: 1;
+    }
+    
+    .form-actions .btn-primary-modern {
+        order: 2;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Phone number validation
+    const phoneInput = document.getElementById('id_phone');
+    const phoneError = document.querySelector('.phone-error');
+    
+    phoneInput.addEventListener('input', function() {
+        // Remove all non-digit characters and limit to 10 digits
+        let phone = this.value.replace(/\D/g, '');
+        if (phone.length > 10) {
+            phone = phone.substring(0, 10);
+        }
+        this.value = phone;
+        
+        const phoneError = document.querySelector('.phone-error');
+        
+        if (phone.length < 10) {
+            phoneError.textContent = 'Phone number must be exactly 10 digits';
+            phoneError.style.display = 'block';
+            this.setCustomValidity('Phone number must be exactly 10 digits');
+        } else {
+            phoneError.style.display = 'none';
+            this.setCustomValidity('');
+        }
+    });
+    
+    // Password strength checker
+    const passwordInput = document.getElementById('id_password1');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const strength = checkPasswordStrength(password);
+        
+        strengthFill.className = 'strength-fill ' + strength.class;
+        strengthText.textContent = strength.text;
+    });
+    
+    // Password confirmation
+    const password2Input = document.getElementById('id_password2');
+    password2Input.addEventListener('input', function() {
+        const password1 = document.getElementById('id_password1').value;
+        const password2 = this.value;
+        
+        if (password2 && password1 !== password2) {
+            this.style.borderColor = '#dc3545';
+        } else if (password2 && password1 === password2) {
+            this.style.borderColor = '#28a745';
+        } else {
+            this.style.borderColor = '#e9ecef';
+        }
+    });
+    
+    // Form validation
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', function(e) {
+        const password1 = document.getElementById('id_password1').value;
+        const password2 = document.getElementById('id_password2').value;
+        const terms = document.getElementById('terms').checked;
+        
+        if (password1 !== password2) {
+            e.preventDefault();
+            alert('Passwords do not match!');
+            return;
+        }
+        
+        if (!terms) {
+            e.preventDefault();
+            alert('Please accept the terms and conditions to continue.');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Registering Patient...';
+        submitBtn.disabled = true;
+    });
+    
+    // Real-time validation
+    const inputs = form.querySelectorAll('input[required], select[required]');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                this.style.borderColor = '#dc3545';
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+    });
+});
+
+function checkPasswordStrength(password) {
+    let score = 0;
+    let feedback = [];
+    
+    if (password.length >= 8) score++;
+    else feedback.push('at least 8 characters');
+    
+    if (/[a-z]/.test(password)) score++;
+    else feedback.push('lowercase letters');
+    
+    if (/[A-Z]/.test(password)) score++;
+    else feedback.push('uppercase letters');
+    
+    if (/[0-9]/.test(password)) score++;
+    else feedback.push('numbers');
+    
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+    else feedback.push('special characters');
+    
+    if (score < 2) {
+        return { class: 'weak', text: 'Weak password' };
+    } else if (score < 3) {
+        return { class: 'fair', text: 'Fair password' };
+    } else if (score < 4) {
+        return { class: 'good', text: 'Good password' };
+    } else {
+        return { class: 'strong', text: 'Strong password' };
+    }
+}
+
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const icon = input.parentElement.querySelector('.input-icon i');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+{% endblock %}

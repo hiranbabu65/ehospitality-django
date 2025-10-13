@@ -1,0 +1,899 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Health Resources - eHospitality{% endblock %}
+
+{% block content %}
+<div class="resources-page">
+    <div class="container">
+        <!-- Resources Header -->
+        <div class="resources-header">
+            <div class="header-content">
+                <h1 class="resources-title">Health Resources</h1>
+                <p class="resources-subtitle">Educational materials, health tips, and wellness guides</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" class="form-control" placeholder="Search resources..." id="resourceSearch">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resource Categories -->
+        <div class="resource-categories">
+            <div class="section-header">
+                <h3>Browse by Category</h3>
+                <p>Explore our comprehensive health resource library</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="prevention">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Prevention</h5>
+                    <p>Disease prevention and health maintenance</p>
+                    <span class="resource-count">12 Resources</span>
+                </div>
+                <div class="category-card" data-category="nutrition">
+                    <div class="category-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h5>Nutrition</h5>
+                    <p>Healthy eating and dietary guidelines</p>
+                    <span class="resource-count">8 Resources</span>
+                </div>
+                <div class="category-card" data-category="fitness">
+                    <div class="category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h5>Fitness</h5>
+                    <p>Exercise routines and physical wellness</p>
+                    <span class="resource-count">15 Resources</span>
+                </div>
+                <div class="category-card" data-category="mental-health">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5>Mental Health</h5>
+                    <p>Mental wellness and stress management</p>
+                    <span class="resource-count">10 Resources</span>
+                </div>
+                <div class="category-card" data-category="emergency">
+                    <div class="category-icon">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <h5>Emergency Care</h5>
+                    <p>First aid and emergency procedures</p>
+                    <span class="resource-count">6 Resources</span>
+                </div>
+                <div class="category-card" data-category="chronic-conditions">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h5>Chronic Conditions</h5>
+                    <p>Managing long-term health conditions</p>
+                    <span class="resource-count">9 Resources</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Resources -->
+        <div class="featured-resources">
+            <div class="section-header">
+                <h3>Featured Resources</h3>
+                <p>Most popular and recommended health materials</p>
+            </div>
+            <div class="resources-grid">
+                <!-- Resource 1 -->
+                <div class="resource-card" data-category="prevention">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Preventive Care Guide">
+                        <div class="resource-category-badge">Prevention</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">Complete Guide to Preventive Care</h5>
+                        <p class="resource-description">Learn about essential preventive health measures, regular checkups, and early detection strategies to maintain optimal health.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-file-pdf"></i>
+                                PDF Guide
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                15 min read
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-eye me-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 2 -->
+                <div class="resource-card" data-category="nutrition">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Nutrition Guide">
+                        <div class="resource-category-badge">Nutrition</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">Healthy Eating Made Simple</h5>
+                        <p class="resource-description">Discover practical nutrition tips, meal planning strategies, and recipes for maintaining a balanced and healthy diet.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-book"></i>
+                                E-Book
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                25 min read
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-eye me-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 3 -->
+                <div class="resource-card" data-category="fitness">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Exercise Guide">
+                        <div class="resource-category-badge">Fitness</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">Home Workout Routines</h5>
+                        <p class="resource-description">Complete exercise routines you can do at home, including strength training, cardio, and flexibility exercises.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-video"></i>
+                                Video Series
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                45 min total
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-play me-2"></i>
+                                Watch
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 4 -->
+                <div class="resource-card" data-category="mental-health">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mental Health Guide">
+                        <div class="resource-category-badge">Mental Health</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">Stress Management Techniques</h5>
+                        <p class="resource-description">Effective strategies for managing stress, anxiety, and maintaining mental wellness in daily life.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-file-pdf"></i>
+                                PDF Guide
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                20 min read
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-eye me-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 5 -->
+                <div class="resource-card" data-category="emergency">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="First Aid Guide">
+                        <div class="resource-category-badge">Emergency</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">First Aid Quick Reference</h5>
+                        <p class="resource-description">Essential first aid procedures and emergency response guidelines for common medical situations.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-mobile-alt"></i>
+                                Mobile App
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                Always Available
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-download me-2"></i>
+                                Download App
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 6 -->
+                <div class="resource-card" data-category="chronic-conditions">
+                    <div class="resource-image">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Diabetes Management">
+                        <div class="resource-category-badge">Chronic Conditions</div>
+                    </div>
+                    <div class="resource-content">
+                        <h5 class="resource-title">Diabetes Management Guide</h5>
+                        <p class="resource-description">Comprehensive guide for managing diabetes, including monitoring, medication, and lifestyle adjustments.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">
+                                <i class="fas fa-book"></i>
+                                E-Book
+                            </span>
+                            <span class="resource-duration">
+                                <i class="fas fa-clock"></i>
+                                30 min read
+                            </span>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary-modern">
+                                <i class="fas fa-download me-2"></i>
+                                Download
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-eye me-2"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips -->
+        <div class="health-tips">
+            <div class="section-header">
+                <h3>Daily Health Tips</h3>
+                <p>Quick tips to improve your health and wellness</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h6>Stay Hydrated</h6>
+                    <p>Drink at least 8 glasses of water daily to maintain proper hydration and support bodily functions.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h6>Get Enough Sleep</h6>
+                    <p>Aim for 7-9 hours of quality sleep each night to support physical and mental recovery.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h6>Stay Active</h6>
+                    <p>Include at least 30 minutes of moderate physical activity in your daily routine.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h6>Eat Balanced Meals</h6>
+                    <p>Include fruits, vegetables, whole grains, and lean proteins in every meal.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h6>Manage Stress</h6>
+                    <p>Practice relaxation techniques like deep breathing, meditation, or yoga.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h6>Regular Checkups</h6>
+                    <p>Schedule regular health screenings and preventive care appointments.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Information -->
+        <div class="emergency-info">
+            <div class="section-header">
+                <h3>Emergency Information</h3>
+                <p>Important contacts and emergency procedures</p>
+            </div>
+            <div class="emergency-grid">
+                <div class="emergency-card urgent">
+                    <div class="emergency-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="emergency-content">
+                        <h6>Medical Emergency</h6>
+                        <p class="emergency-number">Call 911</p>
+                        <p class="emergency-desc">For life-threatening emergencies</p>
+                    </div>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="emergency-content">
+                        <h6>Hospital Emergency</h6>
+                        <p class="emergency-number">(555) 123-4567</p>
+                        <p class="emergency-desc">eHospitality Emergency Line</p>
+                    </div>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="emergency-content">
+                        <h6>Poison Control</h6>
+                        <p class="emergency-number">1-800-222-1222</p>
+                        <p class="emergency-desc">24/7 Poison Help Line</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Resources Page Styles */
+.resources-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.resources-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.resources-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.resources-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    padding-right: 3rem;
+    border: 2px solid #e9ecef;
+    border-radius: 25px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.1);
+}
+
+.search-box i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+/* Resource Categories */
+.resource-categories {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.category-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.category-card h5 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.category-card p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.resource-count {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Featured Resources */
+.featured-resources {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.resource-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.resource-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.resource-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.resource-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.resource-card:hover .resource-image img {
+    transform: scale(1.05);
+}
+
+.resource-category-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.resource-content {
+    padding: 1.5rem;
+}
+
+.resource-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.resource-description {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.resource-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.resource-type, .resource-duration {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.resource-type i, .resource-duration i {
+    color: var(--primary-color);
+}
+
+.resource-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Button Styles */
+.btn-primary-modern {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    color: white;
+}
+
+.btn-outline-secondary {
+    border: 2px solid #6c757d;
+    color: #6c757d;
+    background: transparent;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Health Tips */
+.health-tips {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.tip-card:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.tip-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.tip-card h6 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.tip-card p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Emergency Information */
+.emergency-info {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.emergency-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.emergency-card:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.emergency-card.urgent {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+.emergency-card.urgent:hover {
+    border-color: #c82333;
+    background: #ffe6e6;
+}
+
+.emergency-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.emergency-card:not(.urgent) .emergency-icon {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.emergency-content h6 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.emergency-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.emergency-card.urgent .emergency-number {
+    color: #dc3545;
+}
+
+.emergency-desc {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .resources-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .search-box {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resource-actions {
+        flex-direction: column;
+    }
+    
+    .resource-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .emergency-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Search functionality
+    const searchInput = document.getElementById('resourceSearch');
+    const resourceCards = document.querySelectorAll('.resource-card');
+    const categoryCards = document.querySelectorAll('.category-card');
+    
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        resourceCards.forEach(card => {
+            const title = card.querySelector('.resource-title').textContent.toLowerCase();
+            const description = card.querySelector('.resource-description').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+    
+    // Category filtering
+    categoryCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const category = this.dataset.category;
+            
+            resourceCards.forEach(resourceCard => {
+                if (resourceCard.dataset.category === category) {
+                    resourceCard.style.display = 'block';
+                } else {
+                    resourceCard.style.display = 'none';
+                }
+            });
+            
+            // Update active category
+            categoryCards.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    
+    // Resource download/preview actions
+    const resourceActions = document.querySelectorAll('.resource-actions .btn');
+    resourceActions.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const action = this.textContent.trim();
+            
+            if (action.includes('Download')) {
+                // Simulate download
+                alert('Resource download started!');
+            } else if (action.includes('Preview') || action.includes('Watch')) {
+                // Simulate preview
+                alert('Opening preview...');
+            } else if (action.includes('Learn More')) {
+                // Simulate learn more
+                alert('Opening information page...');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

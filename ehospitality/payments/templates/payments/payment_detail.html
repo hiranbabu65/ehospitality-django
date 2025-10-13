@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Details - eHospitality{% endblock %}
+
+{% block content %}
+<div class="payment-detail-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Payment Details</h1>
+                    <p class="page-subtitle">Transaction information and receipt</p>
+                </div>
+
+                <!-- Payment Details Card -->
+                <div class="payment-detail-card">
+                    <div class="card-header">
+                        <h3>Payment Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="detail-group">
+                                    <label>Payment ID</label>
+                                    <p>{{ payment.id }}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Amount</label>
+                                    <p class="amount">₹{{ payment.amount }}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Currency</label>
+                                    <p>{{ payment.currency }}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Payment Method</label>
+                                    <p>{{ payment.get_payment_method_display }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-group">
+                                    <label>Status</label>
+                                    <p>
+                                        <span class="status-badge status-{{ payment.status }}">
+                                            {{ payment.get_status_display }}
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Created At</label>
+                                    <p>{{ payment.created_at|date:"M d, Y H:i" }}</p>
+                                </div>
+                                {% if payment.paid_at %}
+                                <div class="detail-group">
+                                    <label>Paid At</label>
+                                    <p>{{ payment.paid_at|date:"M d, Y H:i" }}</p>
+                                </div>
+                                {% endif %}
+                                {% if payment.stripe_payment_intent_id %}
+                                <div class="detail-group">
+                                    <label>Stripe Payment ID</label>
+                                    <p class="stripe-id">{{ payment.stripe_payment_intent_id }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {% if payment.description %}
+                        <div class="detail-group">
+                            <label>Description</label>
+                            <p>{{ payment.description }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Appointment Details Card -->
+                <div class="appointment-detail-card">
+                    <div class="card-header">
+                        <h3>Appointment Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="detail-group">
+                                    <label>Doctor Name</label>
+                                    <p>{{ payment.appointment.doctor_name }}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Appointment Date</label>
+                                    <p>{{ payment.appointment.appointment_date|date:"M d, Y H:i" }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-group">
+                                    <label>Patient</label>
+                                    <p>{{ payment.appointment.patient.user.get_full_name|default:payment.appointment.patient.user.username }}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Status</label>
+                                    <p>
+                                        <span class="status-badge status-{{ payment.appointment.status|lower }}">
+                                            {{ payment.appointment.get_status_display }}
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if payment.appointment.description %}
+                        <div class="detail-group">
+                            <label>Description</label>
+                            <p>{{ payment.appointment.description }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions-section">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="{% url 'payment_history' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to History
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            {% if payment.status == 'completed' and payment.payment_method == 'stripe' %}
+                            <a href="{% url 'create_refund' payment.id %}" class="btn btn-warning">
+                                <i class="fas fa-undo me-2"></i>Request Refund
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Payment Detail Page Styles */
+.payment-detail-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f2f7fa 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #6c757d, #495057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.payment-detail-card,
+.appointment-detail-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 1.5rem 2rem;
+    margin: 0;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.detail-group {
+    margin-bottom: 1.5rem;
+}
+
+.detail-group label {
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-group p {
+    color: #6c757d;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.amount {
+    font-weight: 700;
+    color: #212529;
+    font-size: 1.2rem;
+}
+
+.stripe-id {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    background: #f8f9fa;
+    padding: 0.5rem;
+    border-radius: 5px;
+    word-break: break-all;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-cancelled {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.status-refunded {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-scheduled {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-rescheduled {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.actions-section {
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #495057, #6c757d);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #ffb300);
+    color: white;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #ffb300, #ffc107);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .payment-detail-page {
+        padding: 100px 0 60px;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .actions-section .row {
+        text-align: center;
+    }
+    
+    .actions-section .col-md-6 {
+        margin-bottom: 1rem;
+    }
+}
+</style>
+{% endblock %}
