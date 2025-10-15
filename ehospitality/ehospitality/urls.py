@@ -19,15 +19,45 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_required
 from . import views
 
 def index(request):
+    # If user is logged in, redirect them to appropriate dashboard
+    if request.user.is_authenticated:
+        return login_redirect(request)
     return render(request, 'index.html')
 
 def contact(request):
     return render(request, 'contact.html')
+
+@login_required
+def login_redirect(request):
+    """Redirect users to appropriate dashboard based on their user type"""
+    # Check if user is admin/staff first - ALWAYS redirect to admin dashboard
+    if request.user.is_staff or request.user.is_superuser:
+        return redirect('admin_dashboard')
+    
+    # For non-admin users, check their role
+    try:
+        # Check if user is a doctor
+        from doctor.models import Doctor
+        doctor = Doctor.objects.get(user=request.user)
+        return redirect('doctor_dashboard')
+    except Doctor.DoesNotExist:
+        try:
+            # Check if user is a patient
+            from patient.models import Patient
+            patient = Patient.objects.get(user=request.user)
+            return redirect('patient_dashboard')
+        except Patient.DoesNotExist:
+            # If neither doctor nor patient, show home page
+            return render(request, 'index.html')
+    except Exception as e:
+        # If there's an error, show home page
+        return render(request, 'index.html')
 
 urlpatterns = [
     path('', index, name='home'),

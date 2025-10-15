@@ -1,0 +1,652 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Security Dashboard - eHospitality{% endblock %}
+
+{% block content %}
+<div class="security-dashboard-page">
+    <div class="container">
+        <!-- Security Header -->
+        <div class="security-header">
+            <div class="security-info">
+                <div class="security-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="security-details">
+                    <h1 class="security-title">Security & Access Control</h1>
+                    <p class="security-subtitle">Monitor system security and user access</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Overview -->
+        <div class="security-overview">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <div class="security-card">
+                        <div class="card-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ superusers.count }}</h3>
+                            <p>Superusers</p>
+                            <small>Full system access</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="security-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ staff_users.count }}</h3>
+                            <p>Staff Members</p>
+                            <small>Admin privileges</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="security-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ regular_users.count }}</h3>
+                            <p>Regular Users</p>
+                            <small>Standard access</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="security-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ inactive_users.count }}</h3>
+                            <p>Inactive Users</p>
+                            <small>Disabled accounts</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Access Control -->
+        <div class="access-control">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="control-card">
+                        <div class="card-header">
+                            <h3>User Access Levels</h3>
+                            <p>Current user permission distribution</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="access-levels">
+                                <div class="level-item">
+                                    <div class="level-icon superuser">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <div class="level-content">
+                                        <h5>Superusers</h5>
+                                        <p>{{ superusers.count }} users with full system access</p>
+                                        <div class="level-users">
+                                            {% for user in superusers %}
+                                            <span class="user-badge">{{ user.username }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="level-item">
+                                    <div class="level-icon staff">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <div class="level-content">
+                                        <h5>Staff Members</h5>
+                                        <p>{{ staff_users.count }} users with admin privileges</p>
+                                        <div class="level-users">
+                                            {% for user in staff_users %}
+                                            <span class="user-badge">{{ user.username }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="level-item">
+                                    <div class="level-icon regular">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="level-content">
+                                        <h5>Regular Users</h5>
+                                        <p>{{ regular_users.count }} users with standard access</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="control-card">
+                        <div class="card-header">
+                            <h3>Profile Distribution</h3>
+                            <p>User profile types and roles</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-stats">
+                                <div class="profile-item">
+                                    <div class="profile-icon">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <div class="profile-content">
+                                        <h4>{{ users_with_doctor_profiles }}</h4>
+                                        <p>Doctor Profiles</p>
+                                    </div>
+                                </div>
+                                <div class="profile-item">
+                                    <div class="profile-icon">
+                                        <i class="fas fa-user-injured"></i>
+                                    </div>
+                                    <div class="profile-content">
+                                        <h4>{{ users_with_patient_profiles }}</h4>
+                                        <p>Patient Profiles</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <div class="activity-card">
+                <div class="card-header">
+                    <h3>Recent Login Activity</h3>
+                    <p>Latest user login information</p>
+                </div>
+                <div class="card-body">
+                    {% for user in recent_logins %}
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h6>{{ user.username }}</h6>
+                            <p>Last login: {{ user.last_login|date:"M d, Y H:i" }}</p>
+                            <span class="user-role">
+                                {% if user.is_superuser %}
+                                    <i class="fas fa-crown"></i> Superuser
+                                {% elif user.is_staff %}
+                                    <i class="fas fa-user-shield"></i> Staff
+                                {% else %}
+                                    <i class="fas fa-user"></i> Regular
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="activity-status">
+                            {% if user.is_active %}
+                                <span class="status-badge status-active">Active</span>
+                            {% else %}
+                                <span class="status-badge status-inactive">Inactive</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No recent login activity found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Actions -->
+        <div class="security-actions">
+            <div class="actions-card">
+                <div class="card-header">
+                    <h3>Security Actions</h3>
+                    <p>Administrative security functions</p>
+                </div>
+                <div class="card-body">
+                    <div class="actions-grid">
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Password Policy</h5>
+                                <p>Configure password requirements and policies</p>
+                                <button class="btn btn-outline-primary">Configure</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Access Control</h5>
+                                <p>Manage user permissions and access levels</p>
+                                <button class="btn btn-outline-warning">Manage</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Audit Logs</h5>
+                                <p>View system audit logs and activity</p>
+                                <button class="btn btn-outline-info">View Logs</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Block Users</h5>
+                                <p>Block or unblock user accounts</p>
+                                <button class="btn btn-outline-danger">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.security-dashboard-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.security-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+
+.security-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+}
+
+.security-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.security-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.security-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.card-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.security-card:nth-child(1) .card-icon {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.security-card:nth-child(2) .card-icon {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.security-card:nth-child(3) .card-icon {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.security-card:nth-child(4) .card-icon {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+}
+
+.card-content h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.card-content p {
+    margin: 0.5rem 0 0 0;
+    color: #666;
+    font-weight: 500;
+}
+
+.card-content small {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.control-card, .activity-card, .actions-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+}
+
+.card-header p {
+    color: #666;
+    margin: 0;
+}
+
+.level-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.level-item:last-child {
+    border-bottom: none;
+}
+
+.level-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.level-icon.superuser {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.level-icon.staff {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.level-icon.regular {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.level-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.level-content h5 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 0.25rem 0;
+    color: #333;
+}
+
+.level-content p {
+    margin: 0 0 0.5rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.level-users {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.user-badge {
+    background: #e9ecef;
+    color: #495057;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.profile-item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #17a2b8, #6f42c1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.profile-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.profile-content h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.profile-content p {
+    margin: 0.25rem 0 0 0;
+    color: #666;
+    font-weight: 500;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.activity-icon i {
+    color: white;
+    font-size: 1rem;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-content h6 {
+    margin: 0 0 0.25rem 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.activity-content p {
+    margin: 0 0 0.5rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.user-role {
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.activity-status {
+    margin-left: 1rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.action-item:hover {
+    transform: translateY(-2px);
+}
+
+.action-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.action-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.action-content h5 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 0.25rem 0;
+    color: #333;
+}
+
+.action-content p {
+    margin: 0 0 0.75rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 1px solid;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-outline-primary:hover {
+    background: #007bff;
+    color: white;
+}
+
+.btn-outline-warning {
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+.btn-outline-warning:hover {
+    background: #ffc107;
+    color: white;
+}
+
+.btn-outline-info {
+    color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-info:hover {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-outline-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    color: white;
+}
+</style>
+{% endblock %}

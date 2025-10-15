@@ -1,16 +1,408 @@
 {% extends 'base.html' %}
-{% block content %}
-<h2>Manage Appointment</h2>
+{% load static %}
 
-<form method="post" enctype="multipart/form-data">
+{% block title %}Manage Appointment - eHospitality{% endblock %}
+
+{% block content %}
+<div class="appointment-form-page">
+    <div class="container">
+        <!-- Welcome Header -->
+        <div class="welcome-header">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h1 class="welcome-title">Manage Appointment</h1>
+                    <p class="welcome-subtitle">Schedule and manage healthcare appointments efficiently</p>
+                </div>
+                <div class="welcome-avatar">
+                    <div class="avatar-circle">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="header-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Appointment Details</h3>
+                    <p>Fill in the appointment information</p>
+                </div>
+
+                <div class="form-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-triangle{% else %}info-circle{% endif %} me-2"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data" class="appointment-form">
     {% csrf_token %}
+                        
     {% if form %}
-        {{ form.as_p }}
-        <button type="submit">Save</button>
+                            <div class="form-fields">
+                                <!-- Appointment Field -->
+                                <div class="form-group">
+                                    <label for="{{ form.appointment.id_for_label }}" class="form-label">
+                                        <i class="fas fa-calendar me-2"></i>Appointment
+                                    </label>
+                                    <div class="form-input-wrapper">
+                                        {{ form.appointment }}
+                                    </div>
+                                </div>
+
+                                <!-- Assigned Doctor Field -->
+                                <div class="form-group">
+                                    <label for="{{ form.assigned_doctor.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user-md me-2"></i>Assigned Doctor
+                                    </label>
+                                    <div class="form-input-wrapper">
+                                        {{ form.assigned_doctor }}
+                                    </div>
+                                </div>
+
+                                <!-- Status Field -->
+                                <div class="form-group">
+                                    <label for="{{ form.status.id_for_label }}" class="form-label">
+                                        <i class="fas fa-info-circle me-2"></i>Status
+                                    </label>
+                                    <div class="form-input-wrapper">
+                                        {{ form.status }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <a href="{% url 'appointment_list' %}" class="btn btn-cancel">
+                                    <i class="fas fa-arrow-left me-2"></i>Back
+                                </a>
+                                <button type="submit" class="btn btn-save">
+                                    <i class="fas fa-save me-2"></i>Save
+                                </button>
+                            </div>
     {% else %}
-        <p>Error: Form not found. Please check your view.</p>
+                            <div class="error-state">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>Form Error</h4>
+                                <p>Form not found. Please check your view configuration.</p>
+                            </div>
     {% endif %}
 </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
+<style>
+.appointment-form-page {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.welcome-header {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.welcome-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-weight: 400;
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: shimmer 2s infinite;
+}
+
+.avatar-circle i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+@keyframes shimmer {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.form-section {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.form-card {
+    padding: 0;
+}
+
+.form-header {
+    background: linear-gradient(135deg, #505050, #646464);
+    padding: 2rem;
+    text-align: center;
+    color: white;
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.form-header h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+
+.form-header p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.form-body {
+    padding: 2rem;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1d4ed8;
+    border-left: 4px solid #3b82f6;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.form-label i {
+    color: #6b7280;
+}
+
+.form-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-input-wrapper input,
+.form-input-wrapper select,
+.form-input-wrapper textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+    color: #374151;
+    font-family: inherit;
+}
+
+.form-input-wrapper input:focus,
+.form-input-wrapper select:focus,
+.form-input-wrapper textarea:focus {
+    outline: none;
+    border-color: #505050;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(80, 80, 80, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-input-wrapper select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    padding-right: 3rem;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: linear-gradient(135deg, #6b7280, #9ca3af);
+    color: white;
+    box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+}
+
+.btn-cancel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+    color: white;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #505050, #646464);
+    color: white;
+    box-shadow: 0 4px 15px rgba(80, 80, 80, 0.3);
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(80, 80, 80, 0.4);
+    color: white;
+}
+
+.error-state {
+    text-align: center;
+    padding: 3rem;
+}
+
+.error-state i {
+    font-size: 4rem;
+    color: #fbbf24;
+    margin-bottom: 1rem;
+}
+
+.error-state h4 {
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.error-state p {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .welcome-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .welcome-title {
+        font-size: 2rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
 {% endblock %}
-

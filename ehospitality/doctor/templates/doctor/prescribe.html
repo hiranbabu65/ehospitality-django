@@ -1,10 +1,1149 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Prescription - eHospitality{% endblock %}
 
 {% block content %}
-<h2>Create Prescription</h2>
-<form method="post" enctype="multipart/form-data">
+<div class="prescription-page">
+    <div class="container">
+        <!-- Header Section -->
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">Create Prescription</h1>
+                    <p class="page-subtitle">Electronically prescribe medications with drug interaction checking and direct pharmacy integration</p>
+                </div>
+                <div class="header-actions">
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Prescription Form -->
+        <div class="prescription-form-container">
+            <form method="post" enctype="multipart/form-data" id="prescription-form">
   {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Save Prescription</button>
+                
+                <!-- Patient Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-user me-2"></i>Patient Information</h3>
+                        <div class="section-actions">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="searchPatient()">
+                                <i class="fas fa-search me-1"></i>Search Patient
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.patient.id_for_label }}" class="form-label">Select Patient *</label>
+                            {{ form.patient }}
+                            <div class="patient-info" id="patient-info" style="display: none;">
+                                <div class="patient-card">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="patient-details">
+                                        <h5 id="patient-name">Patient Name</h5>
+                                        <p id="patient-details">Age: -- | Gender: -- | Phone: --</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.emergency_contact.id_for_label }}" class="form-label">Emergency Contact</label>
+                            {{ form.emergency_contact }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medicine Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-pills me-2"></i>Medicine Information</h3>
+                        <div class="section-actions">
+                            <button type="button" class="btn btn-success btn-sm" onclick="addMedicine()">
+                                <i class="fas fa-plus me-1"></i>Add Medicine
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Medicine Input Form -->
+                    <div class="medicine-input-form">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="{{ form.medicine_name.id_for_label }}" class="form-label">Medicine Name *</label>
+                                {{ form.medicine_name }}
+                                <div class="medicine-suggestions" id="medicine-suggestions"></div>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label for="{{ form.dosage.id_for_label }}" class="form-label">Dosage *</label>
+                                {{ form.dosage }}
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label for="{{ form.frequency.id_for_label }}" class="form-label">Frequency *</label>
+                                {{ form.frequency }}
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="{{ form.duration.id_for_label }}" class="form-label">Duration *</label>
+                                {{ form.duration }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="form-label">Special Instructions</label>
+                                <input type="text" class="form-control" placeholder="e.g., Take with food, Avoid alcohol" id="special-instructions">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="addMedicineToList()">
+                                <i class="fas fa-plus me-1"></i>Add to Prescription
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="clearMedicineForm()">
+                                <i class="fas fa-times me-1"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Medicine List -->
+                    <div class="medicine-list" id="medicine-list">
+                        <h5>Prescribed Medicines</h5>
+                        <div class="medicine-items" id="medicine-items">
+                            <div class="empty-state">
+                                <i class="fas fa-pills"></i>
+                                <p>No medicines added yet. Add medicines using the form above.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drug Interaction Check -->
+                    <div class="interaction-check" id="interaction-check" style="display: none;">
+                        <div class="check-header">
+                            <h5><i class="fas fa-exclamation-triangle me-2"></i>Drug Interaction Check</h5>
+                            <div class="check-status">
+                                <span class="status-badge" id="interaction-status">Checking...</span>
+                            </div>
+                        </div>
+                        <div class="interaction-results" id="interaction-results">
+                            <!-- Interaction results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-clipboard-list me-2"></i>Prescription Instructions</h3>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.instructions.id_for_label }}" class="form-label">Detailed Instructions</label>
+                        {{ form.instructions }}
+                        <div class="instruction-templates">
+                            <h6>Quick Templates:</h6>
+                            <div class="template-buttons">
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="addTemplate('standard')">Standard Instructions</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="addTemplate('pain')">Pain Management</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="addTemplate('infection')">Infection Treatment</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="addTemplate('chronic')">Chronic Condition</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Integration Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-store me-2"></i>Pharmacy Integration</h3>
+                        <div class="section-actions">
+                            <div class="form-check">
+                                {{ form.send_to_pharmacy }}
+                                <label class="form-check-label" for="{{ form.send_to_pharmacy.id_for_label }}">
+                                    Send to Pharmacy
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pharmacy-selection" id="pharmacy-selection" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="{{ form.pharmacy.id_for_label }}" class="form-label">Select Pharmacy</label>
+                                {{ form.pharmacy }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="form-label">Delivery Preference</label>
+                                <select class="form-control" id="delivery-preference">
+                                    <option value="pickup">Patient Pickup</option>
+                                    <option value="delivery">Home Delivery</option>
+                                    <option value="express">Express Delivery</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="pharmacy-info" id="pharmacy-info">
+                            <!-- Pharmacy information will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prescription Summary -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-file-medical me-2"></i>Prescription Summary</h3>
+                    </div>
+                    <div class="prescription-summary" id="prescription-summary">
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h5>Dr. {{ user.get_full_name|default:user.username }}</h5>
+                                <p>{{ user.doctor.specialization|default:"General Medicine" }}</p>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span class="label">Patient:</span>
+                                    <span class="value" id="summary-patient">Not selected</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Medicines:</span>
+                                    <span class="value" id="summary-medicines">0 items</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Pharmacy:</span>
+                                    <span class="value" id="summary-pharmacy">Not selected</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Date:</span>
+                                    <span class="value" id="summary-date">{{ "now"|date:"F d, Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-outline-secondary" onclick="previewPrescription()">
+                            <i class="fas fa-eye me-2"></i>Preview
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" onclick="checkInteractions()">
+                            <i class="fas fa-shield-alt me-2"></i>Check Interactions
+                        </button>
+                        <button type="submit" class="btn btn-primary-modern">
+                            <i class="fas fa-paper-plane me-2"></i>Send Prescription
+                        </button>
+                    </div>
+                </div>
 </form>
+        </div>
+    </div>
+</div>
+
+<!-- Medicine Database for Suggestions -->
+<script>
+const medicineDatabase = [
+    { name: "Paracetamol", interactions: ["Warfarin", "Alcohol"], category: "Analgesic" },
+    { name: "Ibuprofen", interactions: ["Aspirin", "Warfarin"], category: "NSAID" },
+    { name: "Amoxicillin", interactions: ["Warfarin", "Methotrexate"], category: "Antibiotic" },
+    { name: "Metformin", interactions: ["Alcohol", "Contrast agents"], category: "Antidiabetic" },
+    { name: "Lisinopril", interactions: ["Potassium supplements", "NSAIDs"], category: "ACE Inhibitor" },
+    { name: "Atorvastatin", interactions: ["Grapefruit", "Warfarin"], category: "Statin" },
+    { name: "Omeprazole", interactions: ["Clopidogrel", "Warfarin"], category: "PPI" },
+    { name: "Warfarin", interactions: ["Aspirin", "NSAIDs", "Antibiotics"], category: "Anticoagulant" }
+];
+
+let selectedMedicines = [];
+let currentPatient = null;
+
+// Initialize form
+document.addEventListener('DOMContentLoaded', function() {
+    initializeForm();
+    setupEventListeners();
+});
+
+function initializeForm() {
+    // Setup medicine name autocomplete
+    const medicineInput = document.getElementById('medicine-name');
+    if (medicineInput) {
+        medicineInput.addEventListener('input', handleMedicineInput);
+    }
+    
+    // Setup patient selection
+    const patientSelect = document.getElementById('id_patient');
+    if (patientSelect) {
+        patientSelect.addEventListener('change', handlePatientSelection);
+    }
+    
+    // Setup pharmacy checkbox
+    const pharmacyCheckbox = document.getElementById('id_send_to_pharmacy');
+    if (pharmacyCheckbox) {
+        pharmacyCheckbox.addEventListener('change', handlePharmacyToggle);
+    }
+}
+
+function setupEventListeners() {
+    // Real-time form validation
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('blur', validateField);
+    });
+}
+
+function handleMedicineInput(e) {
+    const query = e.target.value.toLowerCase();
+    const suggestions = medicineDatabase.filter(med => 
+        med.name.toLowerCase().includes(query)
+    );
+    
+    showMedicineSuggestions(suggestions);
+}
+
+function showMedicineSuggestions(suggestions) {
+    const container = document.getElementById('medicine-suggestions');
+    if (!container) return;
+    
+    if (suggestions.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    container.innerHTML = suggestions.map(med => `
+        <div class="suggestion-item" onclick="selectMedicine('${med.name}')">
+            <strong>${med.name}</strong>
+            <span class="category">${med.category}</span>
+        </div>
+    `).join('');
+}
+
+function selectMedicine(medicineName) {
+    document.getElementById('medicine-name').value = medicineName;
+    document.getElementById('medicine-suggestions').innerHTML = '';
+}
+
+function addMedicineToList() {
+    const medicineName = document.getElementById('medicine-name').value;
+    const dosage = document.getElementById('dosage').value;
+    const frequency = document.getElementById('frequency').value;
+    const duration = document.getElementById('duration').value;
+    const specialInstructions = document.getElementById('special-instructions').value;
+    
+    if (!medicineName || !dosage || !frequency || !duration) {
+        alert('Please fill in all required medicine fields.');
+        return;
+    }
+    
+    const medicine = {
+        id: Date.now(),
+        name: medicineName,
+        dosage: dosage,
+        frequency: frequency,
+        duration: duration,
+        specialInstructions: specialInstructions
+    };
+    
+    selectedMedicines.push(medicine);
+    updateMedicineList();
+    updatePrescriptionSummary();
+    clearMedicineForm();
+}
+
+function updateMedicineList() {
+    const container = document.getElementById('medicine-items');
+    if (!container) return;
+    
+    if (selectedMedicines.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-pills"></i>
+                <p>No medicines added yet. Add medicines using the form above.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = selectedMedicines.map(med => `
+        <div class="medicine-item">
+            <div class="medicine-info">
+                <h6>${med.name}</h6>
+                <p><strong>Dosage:</strong> ${med.dosage}</p>
+                <p><strong>Frequency:</strong> ${med.frequency}</p>
+                <p><strong>Duration:</strong> ${med.duration}</p>
+                ${med.specialInstructions ? `<p><strong>Special:</strong> ${med.specialInstructions}</p>` : ''}
+            </div>
+            <div class="medicine-actions">
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeMedicine(${med.id})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    `).join('');
+    
+    // Update the medicines textarea
+    updateMedicinesTextarea();
+}
+
+function removeMedicine(medicineId) {
+    selectedMedicines = selectedMedicines.filter(med => med.id !== medicineId);
+    updateMedicineList();
+    updatePrescriptionSummary();
+}
+
+function updateMedicinesTextarea() {
+    const medicinesTextarea = document.getElementById('id_medicines');
+    if (medicinesTextarea) {
+        medicinesTextarea.value = selectedMedicines.map(med => 
+            `${med.name} - ${med.dosage} - ${med.frequency} - ${med.duration}${med.specialInstructions ? ` (${med.specialInstructions})` : ''}`
+        ).join('\n');
+    }
+}
+
+function clearMedicineForm() {
+    document.getElementById('medicine-name').value = '';
+    document.getElementById('dosage').value = '';
+    document.getElementById('frequency').value = '';
+    document.getElementById('duration').value = '';
+    document.getElementById('special-instructions').value = '';
+    document.getElementById('medicine-suggestions').innerHTML = '';
+}
+
+function handlePatientSelection(e) {
+    const patientId = e.target.value;
+    if (patientId) {
+        // In a real application, you would fetch patient details from the server
+        currentPatient = { id: patientId, name: e.target.options[e.target.selectedIndex].text };
+        updatePrescriptionSummary();
+    }
+}
+
+function handlePharmacyToggle(e) {
+    const pharmacySelection = document.getElementById('pharmacy-selection');
+    if (e.target.checked) {
+        pharmacySelection.style.display = 'block';
+    } else {
+        pharmacySelection.style.display = 'none';
+    }
+}
+
+function checkInteractions() {
+    if (selectedMedicines.length < 2) {
+        alert('Please add at least 2 medicines to check for interactions.');
+        return;
+    }
+    
+    const interactionCheck = document.getElementById('interaction-check');
+    const interactionResults = document.getElementById('interaction-results');
+    const interactionStatus = document.getElementById('interaction-status');
+    
+    interactionCheck.style.display = 'block';
+    interactionStatus.textContent = 'Checking...';
+    interactionStatus.className = 'status-badge checking';
+    
+    // Simulate interaction checking
+    setTimeout(() => {
+        const interactions = findDrugInteractions();
+        if (interactions.length > 0) {
+            interactionStatus.textContent = 'Interactions Found';
+            interactionStatus.className = 'status-badge warning';
+            interactionResults.innerHTML = `
+                <div class="interaction-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Potential Drug Interactions:</h6>
+                    <ul>
+                        ${interactions.map(interaction => `<li>${interaction}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        } else {
+            interactionStatus.textContent = 'No Interactions';
+            interactionStatus.className = 'status-badge success';
+            interactionResults.innerHTML = `
+                <div class="interaction-success">
+                    <i class="fas fa-check-circle me-2"></i>No significant drug interactions detected.
+                </div>
+            `;
+        }
+    }, 2000);
+}
+
+function findDrugInteractions() {
+    const interactions = [];
+    const medicineNames = selectedMedicines.map(med => med.name);
+    
+    // Check for known interactions
+    medicineDatabase.forEach(med => {
+        if (medicineNames.includes(med.name)) {
+            med.interactions.forEach(interaction => {
+                if (medicineNames.includes(interaction)) {
+                    interactions.push(`${med.name} may interact with ${interaction}`);
+                }
+            });
+        }
+    });
+    
+    return interactions;
+}
+
+function updatePrescriptionSummary() {
+    document.getElementById('summary-patient').textContent = currentPatient ? currentPatient.name : 'Not selected';
+    document.getElementById('summary-medicines').textContent = `${selectedMedicines.length} items`;
+    
+    const pharmacySelect = document.getElementById('id_pharmacy');
+    const pharmacyName = pharmacySelect ? pharmacySelect.options[pharmacySelect.selectedIndex].text : 'Not selected';
+    document.getElementById('summary-pharmacy').textContent = pharmacyName;
+}
+
+function addTemplate(templateType) {
+    const instructionsTextarea = document.getElementById('id_instructions');
+    if (!instructionsTextarea) return;
+    
+    const templates = {
+        standard: "Take as directed. Complete the full course even if you feel better. Contact your doctor if symptoms worsen.",
+        pain: "Take with food to reduce stomach irritation. Do not exceed the recommended dosage. Contact your doctor if pain persists.",
+        infection: "Take at regular intervals to maintain effective levels. Complete the full course of antibiotics. Contact your doctor if symptoms worsen.",
+        chronic: "Take regularly as prescribed. Do not stop without consulting your doctor. Monitor for any side effects and report immediately."
+    };
+    
+    instructionsTextarea.value = templates[templateType] || '';
+}
+
+function previewPrescription() {
+    if (selectedMedicines.length === 0) {
+        alert('Please add at least one medicine to preview the prescription.');
+        return;
+    }
+    
+    // In a real application, this would open a preview modal or new window
+    alert('Prescription preview would open here with formatted prescription details.');
+}
+
+
+function searchPatient() {
+    // In a real application, this would open a patient search modal
+    alert('Patient search would open here.');
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* CSS Variables for Prescription Page */
+:root {
+    --primary-color: #6b7280;
+    --secondary-color: #9ca3af;
+    --accent-color: #d1d5db;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #6b7280;
+    --light-color: #f9fafb;
+    --dark-color: #4b5563;
+    --text-dark: #374151;
+    --text-muted: #6b7280;
+    --border-color: #d1d5db;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-primary: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+    --gradient-secondary: linear-gradient(135deg, #9ca3af 0%, #d1d5db 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --gradient-info: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+}
+
+/* Prescription Page Styles */
+.prescription-page {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.prescription-status {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-info);
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+    min-width: 120px;
+    justify-content: center;
+}
+
+/* Prescription Form Container */
+.prescription-form-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* Form Sections */
+.form-section {
+    padding: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.section-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* Form Elements */
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-check-input {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.form-check-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Patient Information */
+.patient-info {
+    margin-top: 1rem;
+}
+
+.patient-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.patient-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.patient-details h5 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.patient-details p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Medicine Input Form */
+.medicine-input-form {
+    background: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.medicine-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.suggestion-item:hover {
+    background: var(--light-color);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.suggestion-item .category {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Medicine List */
+.medicine-list h5 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.medicine-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.medicine-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.medicine-info h6 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.medicine-info p {
+    margin: 0.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.medicine-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+/* Drug Interaction Check */
+.interaction-check {
+    background: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.check-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.check-header h5 {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.checking {
+    background: var(--gradient-info);
+    color: white;
+}
+
+.status-badge.warning {
+    background: var(--gradient-warning);
+    color: white;
+}
+
+.status-badge.success {
+    background: var(--gradient-success);
+    color: white;
+}
+
+.interaction-warning {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #92400e;
+}
+
+.interaction-success {
+    background: #d1fae5;
+    border: 1px solid #10b981;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #065f46;
+}
+
+/* Instruction Templates */
+.instruction-templates {
+    margin-top: 1rem;
+}
+
+.instruction-templates h6 {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.template-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Pharmacy Selection */
+.pharmacy-selection {
+    background: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.pharmacy-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* Prescription Summary */
+.prescription-summary {
+    background: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.summary-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-header h5 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.summary-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.summary-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.summary-item .label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.summary-item .value {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Form Actions */
+.form-actions {
+    padding: 2rem;
+    background: var(--light-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-outline-secondary {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-outline-danger {
+    color: var(--danger-color);
+    border-color: var(--danger-color);
+    background: transparent;
+}
+
+.btn-outline-danger:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-success {
+    background: var(--gradient-success);
+    border: none;
+    color: white;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+.btn-primary-modern {
+    background: var(--gradient-primary);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.025em;
+}
+
+.btn-primary-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(107, 114, 128, 0.4);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .template-buttons {
+        flex-direction: column;
+    }
+    
+    .summary-content {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 {% endblock %}

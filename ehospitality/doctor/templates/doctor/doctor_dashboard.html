@@ -9,9 +9,6 @@
         <!-- Doctor Header -->
         <div class="doctor-header">
             <div class="doctor-info">
-                <div class="doctor-avatar">
-                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Dr. {{ doctor.name|default:'Unknown' }}">
-                </div>
                 <div class="doctor-details">
                     <h1 class="doctor-name">Welcome, Dr. {{ doctor.name|default:"Unknown" }}</h1>
                     <p class="doctor-specialization">{{ doctor.specialization|default:"Not specified" }}</p>
@@ -35,6 +32,22 @@
                 </a>
             </div>
         </div>
+
+        <!-- Profile Creation Message -->
+        {% if profile_message %}
+        <div class="alert alert-info" style="margin-bottom: 2rem; padding: 1rem; border-radius: 10px; background: #e3f2fd; border-left: 4px solid #2196f3;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <i class="fas fa-info-circle" style="font-size: 1.5rem; color: #2196f3;"></i>
+                <div>
+                    <h4 style="margin: 0; color: #1976d2;">{{ profile_message }}</h4>
+                    <p style="margin: 0.5rem 0 0 0; color: #424242;">Create your doctor profile to access all features and manage patients.</p>
+                    <a href="{% url 'doctor_profile_create' %}" class="btn btn-primary" style="margin-top: 0.5rem;">
+                        <i class="fas fa-user-plus me-2"></i>Create Doctor Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
 
         <!-- Quick Stats -->
         <div class="quick-stats">
@@ -183,7 +196,7 @@
                                     <span>Prescription history</span>
                                 </div>
                             </div>
-                            <a href="{% url 'prescribe' %}" class="btn btn-success-modern">
+                            <a href="{% url 'prescribe' %}" class="btn btn-info-modern">
                                 <i class="fas fa-prescription-bottle-alt me-2"></i>
                                 Create Prescription
                             </a>
@@ -200,57 +213,39 @@
                 <p>Your appointments for today</p>
             </div>
             <div class="schedule-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-time">
-                        <span class="time">09:00</span>
-                        <span class="period">AM</span>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="appointment-card">
-                            <div class="patient-info">
-                                <h6>John Smith</h6>
-                                <p>General Checkup</p>
-                            </div>
-                            <div class="appointment-status">
-                                <span class="status-badge confirmed">Confirmed</span>
+                {% if todays_appointments %}
+                    {% for appointment in todays_appointments %}
+                    <div class="timeline-item">
+                        <div class="timeline-time">
+                            <span class="time">{{ appointment.appointment_date|time:"H:i" }}</span>
+                            <span class="period">
+                                {% if appointment.appointment_date|time:"H"|add:0 < 12 %}AM{% else %}PM{% endif %}
+                            </span>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="appointment-card">
+                                <div class="patient-info">
+                                    <h6>{{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}</h6>
+                                    <p>{{ appointment.description|default:"Appointment" }}</p>
+                                </div>
+                                <div class="appointment-status">
+                                    <span class="status-badge {% if appointment.status == 'Scheduled' %}confirmed{% else %}{{ appointment.status|lower }}{% endif %}">
+                                        {{ appointment.status }}
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-time">
-                        <span class="time">11:30</span>
-                        <span class="period">AM</span>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="appointment-card">
-                            <div class="patient-info">
-                                <h6>Sarah Johnson</h6>
-                                <p>Follow-up Visit</p>
-                            </div>
-                            <div class="appointment-status">
-                                <span class="status-badge pending">Pending</span>
-                            </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-appointments">
+                        <div class="no-appointments-icon">
+                            <i class="fas fa-calendar-times"></i>
                         </div>
+                        <h4>No appointments today</h4>
+                        <p>You have no scheduled appointments for today.</p>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-time">
-                        <span class="time">02:00</span>
-                        <span class="period">PM</span>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="appointment-card">
-                            <div class="patient-info">
-                                <h6>Mike Davis</h6>
-                                <p>Consultation</p>
-                            </div>
-                            <div class="appointment-status">
-                                <span class="status-badge confirmed">Confirmed</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {% endif %}
             </div>
         </div>
 
@@ -297,22 +292,60 @@
 
 {% block extra_css %}
 <style>
+/* CSS Variables for Modern Design */
+:root {
+    --primary-color: #6b7280;
+    --secondary-color: #9ca3af;
+    --accent-color: #d1d5db;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #6b7280;
+    --light-color: #f9fafb;
+    --dark-color: #4b5563;
+    --text-dark: #374151;
+    --text-muted: #6b7280;
+    --border-color: #d1d5db;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-primary: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+    --gradient-secondary: linear-gradient(135deg, #9ca3af 0%, #d1d5db 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --gradient-info: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+}
+
 /* Doctor Dashboard Styles */
 .doctor-dashboard-page {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
     min-height: 100vh;
     padding: 120px 0 80px;
 }
 
 .doctor-header {
-    background: white;
-    border-radius: 20px;
-    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
     margin-bottom: 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-hover);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.doctor-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
 }
 
 .doctor-info {
@@ -320,50 +353,57 @@
     align-items: center;
 }
 
-.doctor-avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin-right: 2rem;
-    border: 4px solid var(--primary-color);
-}
-
-.doctor-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
 
 .doctor-name {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--text-dark);
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
 }
 
 .doctor-specialization {
-    font-size: 1.2rem;
-    color: var(--primary-color);
+    font-size: 1.3rem;
+    color: var(--text-muted);
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--light-color);
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid var(--border-color);
 }
 
 .doctor-stats {
     display: flex;
-    gap: 2rem;
+    gap: 2.5rem;
+    flex-wrap: wrap;
 }
 
 .stat-item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: var(--text-light);
-    font-weight: 500;
+    gap: 0.75rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    background: var(--light-color);
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
 }
 
 .stat-item i {
     color: var(--primary-color);
+    font-size: 1.1rem;
 }
 
 /* Quick Stats */
@@ -372,39 +412,69 @@
 }
 
 .stat-card {
-    background: white;
-    border-radius: 15px;
-    padding: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
+    padding: 2rem;
     display: flex;
     align-items: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
     height: 100%;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: var(--transition);
 }
 
 .stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
 }
 
 .stat-icon {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 12px;
+    width: 70px;
+    height: 70px;
+    background: var(--gradient-primary);
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 1rem;
-    font-size: 1.5rem;
+    margin-right: 1.5rem;
+    font-size: 1.8rem;
     color: white;
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    transition: var(--transition);
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
 }
 
 .stat-content h3 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text-dark);
-    margin-bottom: 0.25rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
 }
 
 .stat-content p {
@@ -419,49 +489,79 @@
 }
 
 .dashboard-card {
-    background: white;
-    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
     height: 100%;
+    border: 1px solid var(--border-color);
+    position: relative;
 }
 
 .dashboard-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
 }
 
 .card-header {
-    padding: 2rem;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 2.5rem;
+    background: var(--gradient-primary);
     color: white;
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%); }
+    50% { transform: translateX(100%) translateY(100%); }
 }
 
 .card-icon {
-    width: 60px;
-    height: 60px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 15px;
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-right: 1.5rem;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: var(--transition);
+}
+
+.dashboard-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(255,255,255,0.35);
 }
 
 .card-title-section h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.8rem;
+    font-weight: 800;
     margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
 }
 
 .card-title-section p {
     margin-bottom: 0;
     opacity: 0.9;
+    font-size: 1.1rem;
+    font-weight: 500;
 }
 
 .card-body {
@@ -487,40 +587,46 @@
 
 /* Button Styles */
 .btn-primary-modern {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: var(--gradient-primary);
     border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 10px;
+    padding: 1rem 2rem;
+    border-radius: 12px;
     color: white;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.025em;
 }
 
 .btn-primary-modern:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(107, 114, 128, 0.4);
     color: white;
 }
 
 .btn-secondary-modern {
-    background: linear-gradient(135deg, #6c757d, #495057);
+    background: var(--gradient-secondary);
     border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 10px;
+    padding: 1rem 2rem;
+    border-radius: 12px;
     color: white;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.025em;
 }
 
 .btn-secondary-modern:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(107, 114, 128, 0.4);
     color: white;
 }
 
@@ -543,13 +649,48 @@
     color: white;
 }
 
+.btn-info-modern {
+    background: var(--gradient-info);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.025em;
+}
+
+.btn-info-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(107, 114, 128, 0.4);
+    color: white;
+}
+
 /* Today's Schedule */
 .todays-schedule {
-    background: white;
-    border-radius: 20px;
-    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
     margin-bottom: 3rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.todays-schedule::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
 }
 
 .section-header {
@@ -730,10 +871,6 @@
         margin-bottom: 1rem;
     }
     
-    .doctor-avatar {
-        margin-right: 0;
-        margin-bottom: 1rem;
-    }
     
     .doctor-stats {
         justify-content: center;
@@ -764,6 +901,28 @@
     .schedule-timeline::before {
         left: 30px;
     }
+}
+
+.no-appointments {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+
+.no-appointments-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.no-appointments h4 {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.no-appointments p {
+    color: var(--text-muted);
+    margin: 0;
 }
 </style>
 {% endblock %}

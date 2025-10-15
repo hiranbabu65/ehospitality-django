@@ -8,7 +8,7 @@
     <div class="container">
         <!-- Header Section -->
         <div class="appointment-header text-center mb-5">
-            <h1 class="appointment-title" style="color: #0c0a0f;">Book Your Appointment</h1>
+            <h1 class="appointment-title" style="color: #0c0a0f;">Book Your Free Appointment</h1>
         </div>
         <style>
             .appointment-title {
@@ -30,7 +30,7 @@
                             <i class="fas fa-calendar-plus"></i>
                         </div>
                         <h3 class="card-title">Appointment Details</h3>
-                        <p class="card-subtitle">Fill in the details below to book your appointment</p>
+                        <p class="card-subtitle">Fill in the details below to book your free appointment</p>
                     </div>
                     
                     <div class="card-body-modern">
@@ -109,6 +109,9 @@
                                                 name="{{ form.status.name }}"
                                                 required>
                                             <option value="">Select Status</option>
+                                            <option value="Schedule" {% if form.status.value == 'Schedule' %}selected{% endif %}>Schedule</option>
+                                            <option value="Reschedule" {% if form.status.value == 'Reschedule' %}selected{% endif %}>Reschedule</option>
+                                            <option value="Cancel" {% if form.status.value == 'Cancel' %}selected{% endif %}>Cancel</option>
                                             <option value="Scheduled" {% if form.status.value == 'Scheduled' %}selected{% endif %}>Scheduled</option>
                                             <option value="Confirmed" {% if form.status.value == 'Confirmed' %}selected{% endif %}>Confirmed</option>
                                             <option value="Pending" {% if form.status.value == 'Pending' %}selected{% endif %}>Pending</option>
@@ -222,12 +225,9 @@
 .appointment-title {
     font-size: 3rem;
     font-weight: 700;
-    color: var(--text-dark);
+    color: black;
     margin-bottom: 1rem;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    text-align: center;
 }
 
 .appointment-subtitle {
@@ -245,7 +245,7 @@
 }
 
 .card-header-modern {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #6c757d, #495057);
     color: white;
     padding: 2rem;
     text-align: center;
@@ -333,9 +333,9 @@
 
 .form-control-modern:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: #6c757d;
     background: white;
-    box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.1);
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.1);
 }
 
 .input-icon {
@@ -412,9 +412,9 @@
 }
 
 .doctor-option:hover {
-    border-color: var(--primary-color);
+    border-color: #6c757d;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(32, 201, 151, 0.2);
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.2);
 }
 
 .doctor-avatar {
@@ -454,7 +454,7 @@
 }
 
 .btn-primary-modern {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #6c757d, #495057);
     border: none;
     padding: 1rem 2rem;
     font-size: 1rem;
@@ -470,7 +470,7 @@
 
 .btn-primary-modern:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.3);
     color: white;
 }
 
@@ -518,7 +518,7 @@
 .info-icon {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #6c757d, #495057);
     border-radius: 50%;
     display: flex;
     align-items: center;

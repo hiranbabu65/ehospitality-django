@@ -2,11 +2,14 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import JsonResponse
+from django.db.models import Count, Q, Sum
+from django.utils import timezone
+from datetime import datetime, timedelta
 from .models import Facility, AdminAppointment
 from .forms import FacilityForm, AdminAppointmentForm, UserEditForm, UserCreateForm
 from django.contrib.auth.decorators import login_required
-from patient.models import Patient, Appointment
-from doctor.models import Doctor
+from patient.models import Patient, Appointment, MedicalHistory, Billing
+from doctor.models import Doctor, Prescription
 
 
 @login_required
@@ -16,17 +19,56 @@ def admin_dashboard(request):
         messages.error(request, 'You do not have permission to access the admin panel.')
         return redirect('home')
     
+    # Basic stats
     total_patients = Patient.objects.count()
     total_doctors = Doctor.objects.count()
     total_appointments = Appointment.objects.count()
     total_facilities = Facility.objects.count()
+    
+    # Debug: Print the counts to console
+    print(f"Debug - Total Patients: {total_patients}")
+    print(f"Debug - Total Doctors: {total_doctors}")
+    print(f"Debug - Total Appointments: {total_appointments}")
+    print(f"Debug - Total Facilities: {total_facilities}")
+    
+    # Analytics data
+    today = timezone.now().date()
+    week_ago = today - timedelta(days=7)
+    month_ago = today - timedelta(days=30)
+    
+    # Recent activity
+    recent_appointments = Appointment.objects.filter(
+        appointment_date__gte=week_ago
+    ).count()
+    
+    # User activity
+    active_users = User.objects.filter(is_active=True).count()
+    staff_users = User.objects.filter(is_staff=True).count()
+    
+    # Today's appointments
+    today_appointments = Appointment.objects.filter(
+        appointment_date=today
+    ).count()
+    
+    # Pending appointments
+    pending_appointments = Appointment.objects.filter(
+        status='Pending'
+    ).count()
 
     context = {
         'total_patients': total_patients,
         'total_doctors': total_doctors,
         'total_appointments': total_appointments,
         'total_facilities': total_facilities,
+        'active_users': active_users,
+        'staff_users': staff_users,
+        'recent_appointments': recent_appointments,
+        'today_appointments': today_appointments,
+        'pending_appointments': pending_appointments,
     }
+    
+    # Debug: Print context to console
+    print(f"Debug - Context: {context}")
     return render(request, 'adminpanel/admin_dashboard.html', context)
 def user_management(request):
     users = User.objects.all()
@@ -158,3 +200,147 @@ def user_toggle_active(request, user_id):
         })
     
     return JsonResponse({'success': False, 'message': 'Invalid request'})
+
+
+# Analytics & Reports
+@login_required
+def analytics_dashboard(request):
+    """Analytics dashboard with comprehensive reports"""
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'You do not have permission to access analytics.')
+        return redirect('home')
+    
+    # Date ranges
+    today = timezone.now().date()
+    week_ago = today - timedelta(days=7)
+    month_ago = today - timedelta(days=30)
+    
+    # Patient analytics
+    total_patients = Patient.objects.count()
+    new_patients_week = Patient.objects.filter(
+        user__date_joined__gte=week_ago
+    ).count()
+    new_patients_month = Patient.objects.filter(
+        user__date_joined__gte=month_ago
+    ).count()
+    
+    # Doctor analytics
+    total_doctors = Doctor.objects.count()
+    active_doctors = Doctor.objects.filter(user__is_active=True).count()
+    
+    # Appointment analytics
+    total_appointments = Appointment.objects.count()
+    appointments_week = Appointment.objects.filter(
+        appointment_date__gte=week_ago
+    ).count()
+    appointments_month = Appointment.objects.filter(
+        appointment_date__gte=month_ago
+    ).count()
+    
+    # Prescription analytics
+    total_prescriptions = Prescription.objects.count()
+    prescriptions_week = Prescription.objects.filter(
+        date__gte=week_ago
+    ).count()
+    
+    # Revenue analytics (if billing exists)
+    total_bills = Billing.objects.count()
+    total_revenue = Billing.objects.aggregate(
+        total=Sum('amount')
+    )['total'] or 0
+    
+    # Department analytics
+    doctor_specializations = Doctor.objects.values('specialization').annotate(
+        count=Count('id')
+    ).order_by('-count')[:5]
+    
+    # Recent activity
+    recent_appointments = Appointment.objects.filter(
+        appointment_date__gte=week_ago
+    ).order_by('-appointment_date')[:10]
+    
+    context = {
+        'total_patients': total_patients,
+        'new_patients_week': new_patients_week,
+        'new_patients_month': new_patients_month,
+        'total_doctors': total_doctors,
+        'active_doctors': active_doctors,
+        'total_appointments': total_appointments,
+        'appointments_week': appointments_week,
+        'appointments_month': appointments_month,
+        'total_prescriptions': total_prescriptions,
+        'prescriptions_week': prescriptions_week,
+        'total_bills': total_bills,
+        'total_revenue': total_revenue,
+        'doctor_specializations': doctor_specializations,
+        'recent_appointments': recent_appointments,
+    }
+    return render(request, 'adminpanel/analytics_dashboard.html', context)
+
+
+# System Settings
+@login_required
+def system_settings(request):
+    """System settings and configuration"""
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'You do not have permission to access system settings.')
+        return redirect('home')
+    
+    # Get system information
+    total_users = User.objects.count()
+    active_users = User.objects.filter(is_active=True).count()
+    staff_users = User.objects.filter(is_staff=True).count()
+    superusers = User.objects.filter(is_superuser=True).count()
+    
+    # Database info
+    total_patients = Patient.objects.count()
+    total_doctors = Doctor.objects.count()
+    total_appointments = Appointment.objects.count()
+    total_prescriptions = Prescription.objects.count()
+    
+    context = {
+        'total_users': total_users,
+        'active_users': active_users,
+        'staff_users': staff_users,
+        'superusers': superusers,
+        'total_patients': total_patients,
+        'total_doctors': total_doctors,
+        'total_appointments': total_appointments,
+        'total_prescriptions': total_prescriptions,
+    }
+    return render(request, 'adminpanel/system_settings.html', context)
+
+
+# Security & Access Control
+@login_required
+def security_dashboard(request):
+    """Security dashboard and access control"""
+    if not request.user.is_staff and not request.user.is_superuser:
+        messages.error(request, 'You do not have permission to access security settings.')
+        return redirect('home')
+    
+    # User access levels
+    superusers = User.objects.filter(is_superuser=True)
+    staff_users = User.objects.filter(is_staff=True, is_superuser=False)
+    regular_users = User.objects.filter(is_staff=False, is_superuser=False)
+    inactive_users = User.objects.filter(is_active=False)
+    
+    # Recent user activity
+    recent_logins = User.objects.filter(
+        last_login__gte=timezone.now() - timedelta(days=7)
+    ).order_by('-last_login')[:10]
+    
+    # Permission analysis
+    users_with_doctor_profiles = User.objects.filter(doctor__isnull=False).count()
+    users_with_patient_profiles = User.objects.filter(patient__isnull=False).count()
+    
+    context = {
+        'superusers': superusers,
+        'staff_users': staff_users,
+        'regular_users': regular_users,
+        'inactive_users': inactive_users,
+        'recent_logins': recent_logins,
+        'users_with_doctor_profiles': users_with_doctor_profiles,
+        'users_with_patient_profiles': users_with_patient_profiles,
+    }
+    return render(request, 'adminpanel/security_dashboard.html', context)

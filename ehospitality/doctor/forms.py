@@ -52,19 +52,104 @@ class DoctorRegistrationForm(UserCreationForm):
             
             Doctor.objects.create(
                 user=user,
-                doctor_name=f"{user.first_name} {user.last_name}",
+                name=f"{user.first_name} {user.last_name}",
                 specialization=self.cleaned_data['specialization'],
-                experience=self.cleaned_data['experience_years'],
-                qualification=self.cleaned_data['qualification'],
-                phone=self.cleaned_data['phone_number'],
-                address=self.cleaned_data['address']
+                phone=self.cleaned_data['phone_number']
             )
         return user
 
 class PrescriptionForm(forms.ModelForm):
+    # Enhanced medicine fields for structured input
+    medicine_name = forms.CharField(
+        max_length=200,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control medicine-input',
+            'placeholder': 'Enter medicine name (e.g., Paracetamol)',
+            'id': 'medicine-name'
+        })
+    )
+    dosage = forms.CharField(
+        max_length=100,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter dosage (e.g., 500mg)',
+            'id': 'dosage'
+        })
+    )
+    frequency = forms.CharField(
+        max_length=100,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter frequency (e.g., 3 times daily)',
+            'id': 'frequency'
+        })
+    )
+    duration = forms.CharField(
+        max_length=100,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter duration (e.g., 7 days)',
+            'id': 'duration'
+        })
+    )
+    
+    # Pharmacy selection
+    pharmacy = forms.ChoiceField(
+        choices=[
+            ('', 'Select Pharmacy'),
+            ('pharmacy1', 'City Medical Pharmacy'),
+            ('pharmacy2', 'Health Plus Pharmacy'),
+            ('pharmacy3', 'MediCare Pharmacy'),
+            ('pharmacy4', 'Wellness Pharmacy'),
+        ],
+        required=False,
+        widget=forms.Select(attrs={
+            'class': 'form-control',
+            'id': 'pharmacy-select'
+        })
+    )
+    
+    # Drug interaction check
+    check_interactions = forms.BooleanField(
+        required=False,
+        initial=True,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'form-check-input',
+            'id': 'check-interactions'
+        })
+    )
+    
+    # Emergency contact
+    emergency_contact = forms.CharField(
+        max_length=15,
+        required=False,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Emergency contact number',
+            'id': 'emergency-contact'
+        })
+    )
+
     class Meta:
         model = Prescription
         fields = ['patient', 'medicines', 'instructions', 'send_to_pharmacy']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['patient'].widget.attrs.update({'class': 'form-control'})
+        self.fields['medicines'].widget.attrs.update({
+            'class': 'form-control',
+            'rows': 4,
+            'placeholder': 'Structured medicine information will appear here...',
+            'readonly': True
+        })
+        self.fields['instructions'].widget.attrs.update({
+            'class': 'form-control',
+            'rows': 4,
+            'placeholder': 'Enter detailed instructions for the patient...'
+        })
+        self.fields['send_to_pharmacy'].widget.attrs.update({'class': 'form-check-input'})

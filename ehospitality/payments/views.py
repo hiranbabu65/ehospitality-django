@@ -162,7 +162,7 @@ def payment_success(request):
                 payment_intent.save()
                 
                 messages.success(request, 'Payment successful! Your appointment has been booked.')
-                return redirect('patient_dashboard')
+                return redirect('home')
             else:
                 messages.error(request, 'Payment was not successful.')
                 return redirect('appointment_payment')

@@ -15,19 +15,27 @@ import json
 
 @login_required
 def patient_dashboard(request):
+    # Redirect admin users to admin dashboard
+    if request.user.is_staff or request.user.is_superuser:
+        return redirect('admin_dashboard')
+    
     try:
         patient = Patient.objects.get(user=request.user)
+        prescriptions = Prescription.objects.filter(patient=patient).order_by('-date')[:5]
+
+        context = {
+            'patient': patient,
+            'prescriptions': prescriptions,
+        }
+        return render(request, 'patient/patient_dashboard.html', context)
     except Patient.DoesNotExist:
-        
-        return redirect('register')
-
-    prescriptions = Prescription.objects.filter(patient=patient).order_by('-date')[:5]
-
-    context = {
-        'patient': patient,
-        'prescriptions': prescriptions,
-    }
-    return render(request, 'patient/patient_dashboard.html', context)
+        # Show dashboard with message to create profile
+        context = {
+            'patient': None,
+            'prescriptions': [],
+            'profile_message': 'Please create your patient profile to access full features.'
+        }
+        return render(request, 'patient/patient_dashboard.html', context)
 
 def register_patient(request):
     if request.method == "POST":
@@ -106,7 +114,7 @@ def register_patient(request):
                 
                 
                 login(request, user)
-                return redirect('patient_dashboard')
+                return redirect('home')
                 
             except Exception as e:
                 errors.append(f'Registration failed: {str(e)}')
@@ -147,7 +155,7 @@ def book_appointment(request):
                     status=status,
                     description=description
                 )
-                return redirect('patient_dashboard')
+                return redirect('home')
             except Patient.DoesNotExist:
                 errors.append('Patient profile not found. Please register first.')
             except Exception as e:
@@ -181,7 +189,8 @@ def add_medical_history(request):
                 medical_record.save()
                 return redirect('medical_history')
             except Patient.DoesNotExist:
-                return redirect('register')
+                messages.error(request, 'Please create your patient profile first.')
+                return redirect('patient_dashboard')
     else:
         form = MedicalHistoryForm()
     
@@ -267,7 +276,8 @@ def add_bill(request):
                 bill.save()
                 return redirect('billing')
             except Patient.DoesNotExist:
-                return redirect('register')
+                messages.error(request, 'Please create your patient profile first.')
+                return redirect('patient_dashboard')
     else:
         form = BillingForm()
     

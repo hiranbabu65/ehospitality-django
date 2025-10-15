@@ -136,44 +136,6 @@
                             </div>
                         </div>
 
-                        {% if is_doctor or is_patient %}
-                        <div class="role-section">
-                            <div class="section-header">
-                                <i class="fas fa-user-tag"></i>
-                                <h5>Role Information</h5>
-                            </div>
-                            <div class="role-cards">
-                                {% if is_doctor %}
-                                <div class="role-card doctor">
-                                    <div class="role-icon">
-                                        <i class="fas fa-user-md"></i>
-                                    </div>
-                                    <div class="role-content">
-                                        <h6>Doctor Profile</h6>
-                                        <p>This user has a doctor profile associated with their account.</p>
-                                        <a href="{% url 'doctor_portal' %}" class="btn btn-outline-info btn-sm">
-                                            <i class="fas fa-external-link-alt me-1"></i>View Doctor Portal
-                                        </a>
-                                    </div>
-                                </div>
-                                {% endif %}
-                                {% if is_patient %}
-                                <div class="role-card patient">
-                                    <div class="role-icon">
-                                        <i class="fas fa-user-injured"></i>
-                                    </div>
-                                    <div class="role-content">
-                                        <h6>Patient Profile</h6>
-                                        <p>This user has a patient profile associated with their account.</p>
-                                        <a href="{% url 'patient_portal' %}" class="btn btn-outline-success btn-sm">
-                                            <i class="fas fa-external-link-alt me-1"></i>View Patient Portal
-                                        </a>
-                                    </div>
-                                </div>
-                                {% endif %}
-                            </div>
-                        </div>
-                        {% endif %}
 
                         <div class="actions-section">
                             <div class="section-header">

@@ -378,7 +378,7 @@
 <style>
 /* Resources Page Styles */
 .resources-page {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: #6b7280;
     min-height: 100vh;
     padding: 120px 0 80px;
 }
@@ -440,7 +440,8 @@
     border-radius: 20px;
     padding: 2rem;
     margin-bottom: 3rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 2px solid #e9ecef;
 }
 
 .section-header {
@@ -449,15 +450,18 @@
 }
 
 .section-header h3 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3748;
     margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .section-header p {
-    color: var(--text-light);
+    color: #4a5568;
     margin-bottom: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
 }
 
 .categories-grid {
@@ -467,26 +471,27 @@
 }
 
 .category-card {
-    background: #f8f9fa;
+    background: white;
     border-radius: 15px;
     padding: 2rem;
     text-align: center;
     transition: all 0.3s ease;
-    border: 2px solid transparent;
+    border: 2px solid #e9ecef;
     cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .category-card:hover {
     background: white;
-    border-color: var(--primary-color);
+    border-color: #505050;
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
 .category-icon {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #505050, #646464);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -494,27 +499,31 @@
     margin: 0 auto 1rem;
     font-size: 1.5rem;
     color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
 .category-card h5 {
-    font-weight: 600;
-    color: var(--text-dark);
+    font-weight: 700;
+    color: #2d3748;
     margin-bottom: 0.5rem;
+    font-size: 1.2rem;
 }
 
 .category-card p {
-    color: var(--text-light);
+    color: #4a5568;
     margin-bottom: 1rem;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 500;
 }
 
 .resource-count {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, #505050, #646464);
     color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 15px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 /* Featured Resources */
@@ -533,17 +542,18 @@
 }
 
 .resource-card {
-    background: #f8f9fa;
+    background: white;
     border-radius: 15px;
     overflow: hidden;
     transition: all 0.3s ease;
-    border: 2px solid transparent;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .resource-card:hover {
-    border-color: var(--primary-color);
+    border-color: #505050;
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
 }
 
 .resource-image {
@@ -618,7 +628,7 @@
 
 /* Button Styles */
 .btn-primary-modern {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #505050, #646464);
     border: none;
     padding: 0.75rem 1.5rem;
     border-radius: 10px;
@@ -632,13 +642,13 @@
 
 .btn-primary-modern:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.3);
+    box-shadow: 0 10px 25px rgba(80, 80, 80, 0.3);
     color: white;
 }
 
 .btn-outline-secondary {
-    border: 2px solid #6c757d;
-    color: #6c757d;
+    border: 2px solid #505050;
+    color: #505050;
     background: transparent;
     padding: 0.75rem 1.5rem;
     border-radius: 10px;
@@ -650,7 +660,7 @@
 }
 
 .btn-outline-secondary:hover {
-    background: #6c757d;
+    background: linear-gradient(135deg, #505050, #646464);
     color: white;
     transform: translateY(-2px);
 }
@@ -661,7 +671,8 @@
     border-radius: 20px;
     padding: 2rem;
     margin-bottom: 3rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 2px solid #e9ecef;
 }
 
 .tips-grid {
@@ -671,25 +682,26 @@
 }
 
 .tip-card {
-    background: #f8f9fa;
+    background: white;
     border-radius: 15px;
     padding: 1.5rem;
     text-align: center;
     transition: all 0.3s ease;
-    border: 2px solid transparent;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .tip-card:hover {
     background: white;
-    border-color: var(--primary-color);
+    border-color: #505050;
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
 .tip-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #505050, #646464);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -697,19 +709,22 @@
     margin: 0 auto 1rem;
     font-size: 1.2rem;
     color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
 .tip-card h6 {
-    font-weight: 600;
-    color: var(--text-dark);
+    font-weight: 700;
+    color: #2d3748;
     margin-bottom: 0.75rem;
+    font-size: 1.1rem;
 }
 
 .tip-card p {
-    color: var(--text-light);
+    color: #4a5568;
     margin-bottom: 0;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
+    font-weight: 500;
 }
 
 /* Emergency Information */
@@ -727,30 +742,33 @@
 }
 
 .emergency-card {
-    background: #f8f9fa;
+    background: white;
     border-radius: 15px;
     padding: 1.5rem;
     display: flex;
     align-items: center;
     transition: all 0.3s ease;
-    border: 2px solid transparent;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .emergency-card:hover {
     background: white;
-    border-color: var(--primary-color);
+    border-color: #505050;
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
 .emergency-card.urgent {
     border-color: #dc3545;
     background: #fff5f5;
+    box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2);
 }
 
 .emergency-card.urgent:hover {
     border-color: #c82333;
     background: #ffe6e6;
+    box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
 }
 
 .emergency-icon {

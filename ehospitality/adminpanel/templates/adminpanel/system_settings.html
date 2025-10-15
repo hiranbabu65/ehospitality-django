@@ -1,0 +1,510 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}System Settings - eHospitality{% endblock %}
+
+{% block content %}
+<div class="system-settings-page">
+    <div class="container">
+        <!-- Settings Header -->
+        <div class="settings-header">
+            <div class="settings-info">
+                <div class="settings-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="settings-details">
+                    <h1 class="settings-title">System Settings</h1>
+                    <p class="settings-subtitle">Configure system parameters and settings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Overview -->
+        <div class="system-overview">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>User Statistics</h3>
+                            <p>System user information and activity</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ total_users }}</h4>
+                                    <p>Total Users</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ active_users }}</h4>
+                                    <p>Active Users</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ staff_users }}</h4>
+                                    <p>Staff Members</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ superusers }}</h4>
+                                    <p>Superusers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>Database Statistics</h3>
+                            <p>System data and records</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ total_patients }}</h4>
+                                    <p>Patient Records</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ total_doctors }}</h4>
+                                    <p>Doctor Records</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ total_appointments }}</h4>
+                                    <p>Appointments</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-prescription-bottle-alt"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>{{ total_prescriptions }}</h4>
+                                    <p>Prescriptions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Configuration -->
+        <div class="system-configuration">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="config-card">
+                        <div class="config-header">
+                            <div class="config-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Database Settings</h3>
+                        </div>
+                        <div class="config-body">
+                            <div class="config-item">
+                                <span class="config-label">Database Status</span>
+                                <span class="config-value status-online">Online</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Connection Pool</span>
+                                <span class="config-value">Active</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Backup Status</span>
+                                <span class="config-value status-online">Enabled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="config-card">
+                        <div class="config-header">
+                            <div class="config-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3>Server Settings</h3>
+                        </div>
+                        <div class="config-body">
+                            <div class="config-item">
+                                <span class="config-label">Server Status</span>
+                                <span class="config-value status-online">Running</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Memory Usage</span>
+                                <span class="config-value">Normal</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">CPU Usage</span>
+                                <span class="config-value">Optimal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="config-card">
+                        <div class="config-header">
+                            <div class="config-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Security Settings</h3>
+                        </div>
+                        <div class="config-body">
+                            <div class="config-item">
+                                <span class="config-label">SSL Status</span>
+                                <span class="config-value status-online">Enabled</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Firewall</span>
+                                <span class="config-value status-online">Active</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-label">Access Control</span>
+                                <span class="config-value status-online">Enabled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Actions -->
+        <div class="system-actions">
+            <div class="actions-card">
+                <div class="card-header">
+                    <h3>System Actions</h3>
+                    <p>Administrative functions and maintenance</p>
+                </div>
+                <div class="card-body">
+                    <div class="actions-grid">
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Export Data</h5>
+                                <p>Export system data to CSV/Excel</p>
+                                <button class="btn btn-outline-primary">Export</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Import Data</h5>
+                                <p>Import data from external sources</p>
+                                <button class="btn btn-outline-success">Import</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>System Maintenance</h5>
+                                <p>Run system maintenance tasks</p>
+                                <button class="btn btn-outline-warning">Maintain</button>
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">
+                                <i class="fas fa-broom"></i>
+                            </div>
+                            <div class="action-content">
+                                <h5>Clear Cache</h5>
+                                <p>Clear system cache and temporary files</p>
+                                <button class="btn btn-outline-info">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.system-settings-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.settings-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+
+.settings-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #6c757d, #495057);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+}
+
+.settings-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.overview-card, .actions-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+}
+
+.card-header p {
+    color: #666;
+    margin: 0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.stat-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.stat-content h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.stat-content p {
+    margin: 0.25rem 0 0 0;
+    color: #666;
+    font-weight: 500;
+}
+
+.config-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.config-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.config-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.config-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.config-header h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.config-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.config-item:last-child {
+    border-bottom: none;
+}
+
+.config-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.config-value {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.status-online {
+    color: #28a745 !important;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.action-item:hover {
+    transform: translateY(-2px);
+}
+
+.action-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #17a2b8, #6f42c1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.action-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.action-content h5 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 0.25rem 0;
+    color: #333;
+}
+
+.action-content p {
+    margin: 0 0 0.75rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 1px solid;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-outline-primary:hover {
+    background: #007bff;
+    color: white;
+}
+
+.btn-outline-success {
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-outline-success:hover {
+    background: #28a745;
+    color: white;
+}
+
+.btn-outline-warning {
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+.btn-outline-warning:hover {
+    background: #ffc107;
+    color: white;
+}
+
+.btn-outline-info {
+    color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-info:hover {
+    background: #17a2b8;
+    color: white;
+}
+</style>
+{% endblock %}
